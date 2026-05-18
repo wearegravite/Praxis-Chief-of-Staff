@@ -1,0 +1,4563 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Praxis — Chief of Staff</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #F5F1EA;
+      --cream-2: #EDE6DA;
+      --cream-3: #E4DBCB;
+      --paper: #FBF8F2;
+      --ink: #1A1815;
+      --ink-2: #2E2A24;
+      --ink-mute: #6B6357;
+      --ink-soft: #8C8273;
+      --sage: #7A8B6F;
+      --sage-deep: #3F4A38;
+      --sage-soft: #C9D1BF;
+      --sage-tint: #E8EAE0;
+      --terracotta: #C66B3D;
+      --terracotta-soft: #E8C4AE;
+      --gold: #B89456;
+      --gold-soft: #E8D7B2;
+      --line: rgba(63, 74, 56, 0.12);
+      --line-strong: rgba(63, 74, 56, 0.22);
+      --display: 'Fraunces', Georgia, serif;
+      --body: 'Geist', -apple-system, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+      --radius-s: 8px;
+      --radius: 14px;
+      --radius-l: 22px;
+      --shadow-soft: 0 1px 2px rgba(26, 24, 21, 0.04), 0 8px 24px -12px rgba(26, 24, 21, 0.08);
+      --shadow-lift: 0 2px 4px rgba(26, 24, 21, 0.05), 0 18px 40px -20px rgba(26, 24, 21, 0.18);
+      --shadow-modal: 0 20px 60px -20px rgba(26, 24, 21, 0.35), 0 4px 12px rgba(26, 24, 21, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      font-family: var(--body);
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow: hidden;
+      letter-spacing: -0.005em;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.35;
+      z-index: 1000;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.09  0 0 0 0 0.08  0 0 0 0.06 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+      mix-blend-mode: multiply;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    input,
+    textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 248px 1fr;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    .rail {
+      background: var(--paper);
+      border-right: 1px solid var(--line);
+      padding: 22px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      position: relative;
+      overflow-y: auto;
+    }
+
+    .rail::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .rail::-webkit-scrollbar-thumb {
+      background: var(--cream-3);
+      border-radius: 4px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 0 4px 4px;
+    }
+
+    .orb {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #A4B097, var(--sage) 60%, var(--sage-deep));
+      box-shadow: 0 0 0 4px rgba(122, 139, 111, 0.14), inset 0 -2px 4px rgba(0, 0, 0, 0.15);
+      position: relative;
+      flex-shrink: 0;
+      animation: breathe 3.6s ease-in-out infinite;
+    }
+
+    .orb::after {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 1px solid var(--sage-soft);
+      opacity: 0.5;
+      animation: pulse 3.6s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 4px rgba(122, 139, 111, 0.14), inset 0 -2px 4px rgba(0, 0, 0, 0.15);
+      }
+
+      50% {
+        box-shadow: 0 0 0 7px rgba(122, 139, 111, 0.20), inset 0 -2px 4px rgba(0, 0, 0, 0.15);
+      }
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 0.5;
+      }
+
+      50% {
+        transform: scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    .brand-text {
+      line-height: 1;
+    }
+
+    .brand-name {
+      font-family: var(--display);
+      font-weight: 500;
+      font-size: 22px;
+      letter-spacing: -0.02em;
+      font-variation-settings: "opsz" 144;
+    }
+
+    .brand-sub {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--ink-soft);
+      margin-top: 4px;
+    }
+
+    .ceo-card {
+      background: var(--cream-2);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px 13px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .ceo-av {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--terracotta));
+      color: var(--paper);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .ceo-name {
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .ceo-role {
+      font-size: 11px;
+      color: var(--ink-mute);
+      font-family: var(--mono);
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-section {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--ink-soft);
+      padding: 6px 10px 8px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      color: var(--ink-2);
+      transition: background 0.15s, color 0.15s;
+      text-align: left;
+      position: relative;
+      width: 100%;
+    }
+
+    .nav-item:hover {
+      background: var(--sage-tint);
+    }
+
+    .nav-item.active {
+      background: var(--sage-deep);
+      color: var(--paper);
+    }
+
+    .nav-item.active .nav-count {
+      background: var(--paper);
+      color: var(--sage-deep);
+    }
+
+    .nav-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+
+    .nav-count {
+      margin-left: auto;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      background: var(--cream-3);
+      color: var(--ink-mute);
+      padding: 1px 7px;
+      border-radius: 20px;
+      font-weight: 500;
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    .nav-count.alert {
+      background: var(--terracotta);
+      color: var(--paper);
+    }
+
+    .nav-count.bump {
+      animation: bump 0.5s ease;
+    }
+
+    @keyframes bump {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.35);
+      }
+    }
+
+    .rail-footer {
+      margin-top: auto;
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-family: var(--mono);
+      color: var(--ink-soft);
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--sage);
+      margin-right: 6px;
+      box-shadow: 0 0 0 3px rgba(122, 139, 111, 0.2);
+    }
+
+    /* Brief schedule timer card */
+    .brief-timer {
+      background: linear-gradient(135deg, var(--sage-tint), var(--cream-2));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 14px 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brief-timer.delivered {
+      background: var(--cream-2);
+      opacity: 0.85;
+    }
+
+    .brief-timer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .brief-timer-title {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--sage-deep);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brief-timer-title .live-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--sage-deep);
+      box-shadow: 0 0 0 3px rgba(63, 74, 56, 0.15);
+    }
+
+    .brief-timer-edit {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-mute);
+      padding: 2px 6px;
+      border-radius: 4px;
+      transition: all 0.15s;
+    }
+
+    .brief-timer-edit:hover {
+      background: rgba(255, 255, 255, 0.6);
+      color: var(--sage-deep);
+    }
+
+    .brief-timer-time {
+      font-family: var(--display);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-2);
+      letter-spacing: -0.005em;
+      margin-bottom: 2px;
+    }
+
+    .brief-timer-time b {
+      font-weight: 500;
+      color: var(--sage-deep);
+    }
+
+    .brief-timer-count {
+      font-family: var(--mono);
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .brief-timer-count.done {
+      color: var(--sage-deep);
+      font-family: var(--display);
+      font-size: 18px;
+      font-style: italic;
+    }
+
+    .brief-timer-sub {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 2px;
+    }
+
+    /* Time picker inside modal */
+    .time-picker {
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .time-picker label {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
+    .time-picker input[type="time"] {
+      font-family: var(--display);
+      font-size: 32px;
+      font-weight: 500;
+      color: var(--ink);
+      background: var(--cream-2);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.15s;
+      letter-spacing: -0.01em;
+    }
+
+    .time-picker input[type="time"]:focus {
+      border-color: var(--sage);
+    }
+
+    .time-picker-hint {
+      font-size: 13px;
+      color: var(--ink-mute);
+      line-height: 1.5;
+    }
+
+    .time-picker-presets {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .time-preset {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--cream-2);
+      border: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-mute);
+      transition: all 0.15s;
+    }
+
+    .time-preset:hover {
+      background: var(--sage-tint);
+      color: var(--sage-deep);
+      border-color: var(--sage-soft);
+    }
+
+    .main {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: var(--cream);
+    }
+
+    .topbar {
+      height: 60px;
+      flex-shrink: 0;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      background: var(--cream);
+    }
+
+    .crumbs {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .crumb-now {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .crumb-sep {
+      opacity: 0.4;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .top-time {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-mute);
+    }
+
+    .top-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-mute);
+      transition: background 0.15s;
+    }
+
+    .top-btn:hover {
+      background: var(--cream-2);
+      color: var(--ink);
+    }
+
+    .canvas {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    .canvas::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    .canvas::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .canvas::-webkit-scrollbar-thumb {
+      background: var(--cream-3);
+      border-radius: 10px;
+      border: 3px solid var(--cream);
+    }
+
+    .view {
+      display: none;
+      padding: 36px 48px 80px;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .view.active {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .view-header {
+      margin-bottom: 28px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .view-title {
+      font-family: var(--display);
+      font-weight: 400;
+      font-size: 44px;
+      line-height: 1;
+      letter-spacing: -0.025em;
+      font-variation-settings: "opsz" 144;
+      color: var(--ink);
+    }
+
+    .view-sub {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink-soft);
+      margin-top: 10px;
+    }
+
+    .view-sub .dot {
+      display: inline-block;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--ink-soft);
+      margin: 0 8px;
+      vertical-align: middle;
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.15s;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--sage-deep);
+      color: var(--paper);
+    }
+
+    .btn-primary:hover {
+      background: var(--ink);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink-2);
+      border-color: var(--line-strong);
+    }
+
+    .btn-ghost:hover {
+      background: var(--cream-2);
+    }
+
+    .btn-terracotta {
+      background: var(--terracotta);
+      color: var(--paper);
+    }
+
+    .btn-terracotta:hover {
+      background: #B05D34;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-size: 10.5px;
+      font-family: var(--mono);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .tag-sage {
+      background: var(--sage-tint);
+      color: var(--sage-deep);
+    }
+
+    .tag-terra {
+      background: var(--terracotta-soft);
+      color: #8C4823;
+    }
+
+    .tag-gold {
+      background: var(--gold-soft);
+      color: #7B5E2E;
+    }
+
+    .tag-mute {
+      background: var(--cream-2);
+      color: var(--ink-mute);
+    }
+
+    /* Inbox empty state */
+    .inbox-empty {
+      text-align: center;
+      padding: 60px 20px;
+      background: var(--paper);
+      border: 1px dashed var(--line-strong);
+      border-radius: var(--radius-l);
+      margin-bottom: 14px;
+    }
+
+    .inbox-empty h3 {
+      font-family: var(--display);
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .inbox-empty p {
+      color: var(--ink-mute);
+      font-size: 13.5px;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+
+    .inbox-empty .countdown {
+      margin-top: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      background: var(--sage-tint);
+      border-radius: 30px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--sage-deep);
+      font-weight: 500;
+    }
+
+    .countdown .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sage-deep);
+      animation: livedot 1.4s ease-in-out infinite;
+    }
+
+    @keyframes livedot {
+
+      0%,
+      100% {
+        opacity: 0.5;
+      }
+
+      50% {
+        opacity: 1;
+      }
+    }
+
+    /* Brief */
+    .brief {
+      background: linear-gradient(135deg, var(--paper) 0%, var(--cream-2) 100%);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-l);
+      padding: 32px 36px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lift);
+      margin-bottom: 14px;
+    }
+
+    .brief.hidden {
+      display: none;
+    }
+
+    .brief::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, var(--sage-tint) 0%, transparent 65%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .brief-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      position: relative;
+    }
+
+    .brief-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .from-praxis {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--sage-deep);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 500;
+    }
+
+    .from-praxis .mini-orb {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #A4B097, var(--sage) 60%, var(--sage-deep));
+      box-shadow: 0 0 0 2px rgba(122, 139, 111, 0.2);
+    }
+
+    .brief-title {
+      font-family: var(--display);
+      font-weight: 400;
+      font-size: 34px;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      max-width: 620px;
+      font-variation-settings: "opsz" 144;
+    }
+
+    .brief-title em {
+      font-style: italic;
+      color: var(--sage-deep);
+      font-weight: 400;
+    }
+
+    .brief-time {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-soft);
+      text-align: right;
+      line-height: 1.5;
+    }
+
+    .brief-time .big {
+      font-family: var(--display);
+      font-size: 22px;
+      color: var(--ink);
+      display: block;
+      font-weight: 400;
+    }
+
+    .bullets {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      margin-bottom: 22px;
+    }
+
+    .bullet {
+      display: grid;
+      grid-template-columns: 38px 1fr auto;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 14px 16px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .bullet:hover {
+      border-color: var(--line-strong);
+      transform: translateX(2px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .bullet-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--display);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .bullet-icon.up {
+      background: var(--sage-tint);
+      color: var(--sage-deep);
+    }
+
+    .bullet-icon.warn {
+      background: var(--terracotta-soft);
+      color: #8C4823;
+    }
+
+    .bullet-icon.decision {
+      background: var(--gold-soft);
+      color: #7B5E2E;
+    }
+
+    .bullet-icon.info {
+      background: var(--cream-3);
+      color: var(--ink-2);
+    }
+
+    .bullet-body {
+      padding-top: 1px;
+    }
+
+    .bullet-head {
+      font-weight: 500;
+      font-size: 14px;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .bullet-text {
+      font-size: 13px;
+      color: var(--ink-mute);
+      line-height: 1.55;
+    }
+
+    .bullet-text b {
+      color: var(--ink-2);
+      font-weight: 500;
+    }
+
+    .bullet-cta {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      align-self: center;
+    }
+
+    .brief-actions {
+      display: flex;
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--line-strong);
+      flex-wrap: wrap;
+    }
+
+    /* Threads */
+    .threads {
+      margin-top: 6px;
+    }
+
+    .threads-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 4px;
+    }
+
+    .threads-title {
+      font-family: var(--display);
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .threads-filter {
+      display: flex;
+      gap: 6px;
+    }
+
+    .filter-pill {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 5px 11px;
+      border-radius: 20px;
+      color: var(--ink-mute);
+      border: 1px solid var(--line);
+      transition: all 0.15s;
+    }
+
+    .filter-pill.active {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .filter-pill:hover:not(.active) {
+      background: var(--cream-2);
+    }
+
+    .thread {
+      display: grid;
+      grid-template-columns: 32px 1fr 90px;
+      gap: 14px;
+      align-items: center;
+      padding: 14px 18px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      margin-bottom: 6px;
+      transition: all 0.15s;
+      cursor: pointer;
+    }
+
+    .thread:hover {
+      border-color: var(--line-strong);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .thread.unread {
+      border-left: 3px solid var(--sage-deep);
+      padding-left: 15px;
+    }
+
+    .thread.alert {
+      border-left: 3px solid var(--terracotta);
+      padding-left: 15px;
+      background: linear-gradient(90deg, rgba(198, 107, 61, 0.04), transparent 30%);
+    }
+
+    .thread.arriving {
+      animation: slideIn 0.5s ease both;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(-12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .thread-av {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--display);
+      font-size: 12px;
+      font-weight: 500;
+      flex-shrink: 0;
+      color: var(--paper);
+    }
+
+    .av-praxis {
+      background: radial-gradient(circle at 30% 30%, #A4B097, var(--sage) 60%, var(--sage-deep));
+    }
+
+    .av-sarah {
+      background: linear-gradient(135deg, #D4A574, #B07A47);
+    }
+
+    .av-mike {
+      background: linear-gradient(135deg, #8B7CA4, #5D4F73);
+    }
+
+    .av-rachel {
+      background: linear-gradient(135deg, #C9806E, #9E5A48);
+    }
+
+    .av-system {
+      background: var(--ink-2);
+    }
+
+    .av-investor {
+      background: linear-gradient(135deg, var(--gold), #8C6D3F);
+    }
+
+    .av-david {
+      background: linear-gradient(135deg, #6E9CB0, #406D80);
+    }
+
+    .thread-body {
+      min-width: 0;
+    }
+
+    .thread-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+
+    .thread-from {
+      font-weight: 500;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    .thread-sub {
+      font-size: 13px;
+      color: var(--ink-mute);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .thread-sub b {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .thread-time {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-soft);
+      text-align: right;
+    }
+
+    /* Investigation */
+    .investigate-wrap {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .chat {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 60vh;
+    }
+
+    .msg {
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      max-width: 90%;
+      line-height: 1.55;
+      font-size: 14px;
+      animation: msgIn 0.4s ease;
+    }
+
+    @keyframes msgIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .msg-user {
+      align-self: flex-end;
+      background: var(--ink);
+      color: var(--paper);
+      border-bottom-right-radius: 6px;
+    }
+
+    .msg-praxis {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-bottom-left-radius: 6px;
+      color: var(--ink);
+    }
+
+    .msg-praxis .who {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 9px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--sage-deep);
+      font-weight: 500;
+    }
+
+    .msg-praxis .who .mini-orb {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #A4B097, var(--sage) 60%, var(--sage-deep));
+    }
+
+    .msg p+p {
+      margin-top: 8px;
+    }
+
+    .msg b {
+      font-weight: 500;
+    }
+
+    .findings {
+      margin-top: 12px;
+      padding: 14px 16px;
+      background: var(--sage-tint);
+      border-radius: 10px;
+      border-left: 3px solid var(--sage-deep);
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    .findings .lbl {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--sage-deep);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+
+    .quote {
+      font-family: var(--display);
+      font-style: italic;
+      font-size: 14px;
+      color: var(--ink-2);
+      padding: 8px 14px;
+      border-left: 2px solid var(--gold);
+      margin: 8px 0;
+      background: rgba(232, 215, 178, 0.4);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .quote cite {
+      display: block;
+      font-family: var(--mono);
+      font-style: normal;
+      font-size: 10.5px;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 4px;
+    }
+
+    .approval {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .agent-panel {
+      position: sticky;
+      top: 24px;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .panel-title {
+      font-family: var(--display);
+      font-weight: 500;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .panel-stat {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--sage-deep);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sage);
+      box-shadow: 0 0 0 3px rgba(122, 139, 111, 0.3);
+      animation: livedot 1.4s ease-in-out infinite;
+    }
+
+    .plan-steps {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+    }
+
+    .plan-step {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 12px;
+      padding: 10px 0;
+      position: relative;
+      align-items: flex-start;
+    }
+
+    .plan-step:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 11.5px;
+      top: 28px;
+      bottom: -4px;
+      width: 1px;
+      background: var(--line-strong);
+    }
+
+    .plan-step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--cream-2);
+      color: var(--ink-mute);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      z-index: 1;
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+      transition: all 0.3s;
+    }
+
+    .plan-step.done .plan-step-num {
+      background: var(--sage-deep);
+      color: var(--paper);
+      border-color: var(--sage-deep);
+    }
+
+    .plan-step.running .plan-step-num {
+      background: var(--paper);
+      color: var(--sage-deep);
+      border-color: var(--sage);
+      animation: spinring 1.4s linear infinite;
+      box-shadow: 0 0 0 4px rgba(122, 139, 111, 0.18);
+    }
+
+    .plan-step.failed .plan-step-num {
+      background: var(--terracotta-soft);
+      color: #8C4823;
+      border-color: var(--terracotta);
+    }
+
+    @keyframes spinring {
+      from {
+        box-shadow: 0 0 0 3px rgba(122, 139, 111, 0.18);
+      }
+
+      50% {
+        box-shadow: 0 0 0 6px rgba(122, 139, 111, 0.10);
+      }
+
+      to {
+        box-shadow: 0 0 0 3px rgba(122, 139, 111, 0.18);
+      }
+    }
+
+    .plan-step-body {
+      min-width: 0;
+      padding-top: 1px;
+    }
+
+    .plan-step-title {
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.3;
+      font-weight: 500;
+    }
+
+    .plan-step-meta {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink-soft);
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .agent-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 500;
+    }
+
+    .agent-coord {
+      background: var(--sage-tint);
+      color: var(--sage-deep);
+    }
+
+    .agent-analyst {
+      background: var(--gold-soft);
+      color: #7B5E2E;
+    }
+
+    .agent-comm {
+      background: #F0DCE2;
+      color: #84415A;
+    }
+
+    .agent-invest {
+      background: #DEE3EE;
+      color: #3D4E70;
+    }
+
+    .agent-sentinel {
+      background: var(--terracotta-soft);
+      color: #8C4823;
+    }
+
+    .agent-chip .ad {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.7;
+    }
+
+    .retry-note {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--terracotta);
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .input-bar {
+      position: sticky;
+      bottom: 0;
+      background: linear-gradient(180deg, transparent, var(--cream) 30%);
+      padding: 16px 0 4px;
+      margin-top: 8px;
+    }
+
+    .input-wrap {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-lift);
+      transition: border-color 0.15s;
+    }
+
+    .input-wrap:focus-within {
+      border-color: var(--sage);
+    }
+
+    .input-wrap textarea {
+      flex: 1;
+      border: none;
+      outline: none;
+      resize: none;
+      background: transparent;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink);
+      max-height: 80px;
+      min-height: 22px;
+      padding: 1px 0;
+    }
+
+    .input-wrap textarea::placeholder {
+      color: var(--ink-soft);
+    }
+
+    .send-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--sage-deep);
+      color: var(--paper);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+      flex-shrink: 0;
+    }
+
+    .send-btn:hover {
+      background: var(--ink);
+    }
+
+    .input-hints {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .hint-chip {
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 20px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      color: var(--ink-mute);
+      transition: all 0.15s;
+    }
+
+    .hint-chip:hover {
+      background: var(--sage-tint);
+      color: var(--sage-deep);
+      border-color: var(--sage-soft);
+    }
+
+    /* Calendar */
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .cal-day-head {
+      padding: 12px 14px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-soft);
+      border-bottom: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      background: var(--cream-2);
+    }
+
+    .cal-day-head:last-child {
+      border-right: none;
+    }
+
+    .cal-day-head .num {
+      font-family: var(--display);
+      font-size: 22px;
+      color: var(--ink);
+      display: block;
+      margin-top: 2px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .cal-day-head.today {
+      background: var(--sage-deep);
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .cal-day-head.today .num {
+      color: var(--paper);
+    }
+
+    .cal-col {
+      border-right: 1px solid var(--line);
+      min-height: 460px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+    }
+
+    .cal-col:last-child {
+      border-right: none;
+    }
+
+    .cal-col.today {
+      background: rgba(232, 234, 224, 0.3);
+    }
+
+    .cal-evt {
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.3;
+      border-left: 2px solid;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .cal-evt:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .cal-evt-time {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--ink-soft);
+      margin-bottom: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .cal-evt-title {
+      font-weight: 500;
+      color: var(--ink-2);
+      font-size: 12px;
+    }
+
+    .cal-evt-sub {
+      color: var(--ink-mute);
+      font-size: 11px;
+      margin-top: 2px;
+    }
+
+    .evt-brief {
+      background: var(--sage-tint);
+      border-color: var(--sage-deep);
+    }
+
+    .evt-watch {
+      background: var(--cream-2);
+      border-color: var(--ink-soft);
+    }
+
+    .evt-sync {
+      background: #F0DCE2;
+      border-color: #84415A;
+    }
+
+    .evt-invest {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+    }
+
+    .evt-anomaly {
+      background: var(--terracotta-soft);
+      border-color: var(--terracotta);
+    }
+
+    .cal-legend {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+      padding: 14px 18px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-mute);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .legend-sw {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+    }
+
+    /* Agents */
+    .agents-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .agent-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-l);
+      padding: 22px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .agent-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lift);
+    }
+
+    .agent-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--accent);
+    }
+
+    .agent-card[data-role="coord"] {
+      --accent: var(--sage-deep);
+    }
+
+    .agent-card[data-role="analyst"] {
+      --accent: var(--gold);
+    }
+
+    .agent-card[data-role="comm"] {
+      --accent: #84415A;
+    }
+
+    .agent-card[data-role="invest"] {
+      --accent: #3D4E70;
+    }
+
+    .agent-card[data-role="sentinel"] {
+      --accent: var(--terracotta);
+    }
+
+    .agent-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .agent-name {
+      font-family: var(--display);
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+    }
+
+    .agent-status {
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--sage);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .agent-status.idle {
+      color: var(--ink-soft);
+    }
+
+    .agent-status.active {
+      color: var(--sage-deep);
+    }
+
+    .agent-status.alert {
+      color: var(--terracotta);
+    }
+
+    .agent-role {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 14px;
+    }
+
+    .agent-desc {
+      font-size: 13.5px;
+      color: var(--ink-mute);
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .agent-model {
+      padding: 9px 12px;
+      background: var(--cream-2);
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .agent-model .ml {
+      color: var(--ink-soft);
+    }
+
+    .agent-now {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line-strong);
+      font-size: 12.5px;
+      color: var(--ink-mute);
+      font-style: italic;
+      min-height: 16px;
+    }
+
+    .agent-now::before {
+      content: '▸ ';
+      color: var(--accent);
+      font-style: normal;
+    }
+
+    /* Investor */
+    .investor-wrap {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .draft {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-l);
+      padding: 44px 52px;
+      box-shadow: var(--shadow-lift);
+      position: relative;
+    }
+
+    .draft-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .draft-subject {
+      font-family: var(--display);
+      font-weight: 400;
+      font-size: 32px;
+      line-height: 1.15;
+      letter-spacing: -0.022em;
+      margin-bottom: 6px;
+      font-variation-settings: "opsz" 144;
+    }
+
+    .draft-to {
+      font-size: 13px;
+      color: var(--ink-mute);
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .draft-to b {
+      color: var(--ink-2);
+      font-weight: 500;
+    }
+
+    .draft p {
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--ink-2);
+      margin-bottom: 14px;
+    }
+
+    .draft p:first-of-type::first-letter {
+      font-family: var(--display);
+      font-size: 52px;
+      float: left;
+      line-height: 0.9;
+      padding: 6px 8px 0 0;
+      color: var(--sage-deep);
+      font-weight: 500;
+    }
+
+    .draft h3 {
+      font-family: var(--display);
+      font-size: 19px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      margin: 24px 0 10px;
+      color: var(--ink);
+    }
+
+    .draft ul {
+      margin: 8px 0 16px 20px;
+    }
+
+    .draft li {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--ink-2);
+      margin-bottom: 5px;
+    }
+
+    .draft li b {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .draft-chart {
+      margin: 16px 0 18px;
+      padding: 22px 18px 14px;
+      background: var(--cream-2);
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+    }
+
+    .chart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 12px;
+    }
+
+    .chart-title {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-soft);
+    }
+
+    .chart-val {
+      font-family: var(--display);
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .chart-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      height: 110px;
+      margin-bottom: 20px;
+    }
+
+    .bar {
+      flex: 1;
+      background: linear-gradient(180deg, var(--sage), var(--sage-deep));
+      border-radius: 4px 4px 0 0;
+      position: relative;
+      min-height: 8px;
+      transition: opacity 0.15s;
+    }
+
+    .bar:hover {
+      opacity: 0.85;
+    }
+
+    .bar-label {
+      position: absolute;
+      bottom: -18px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+    }
+
+    .draft-quote {
+      font-family: var(--display);
+      font-style: italic;
+      font-size: 16px;
+      color: var(--ink-2);
+      padding: 14px 18px;
+      border-left: 3px solid var(--gold);
+      margin: 14px 0;
+      background: rgba(232, 215, 178, 0.3);
+      border-radius: 0 8px 8px 0;
+      line-height: 1.55;
+    }
+
+    .draft-quote cite {
+      display: block;
+      font-family: var(--mono);
+      font-style: normal;
+      font-size: 10.5px;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 6px;
+    }
+
+    .draft-sig {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+      color: var(--ink-2);
+    }
+
+    .draft-sig .name {
+      font-family: var(--display);
+      font-size: 17px;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .draft-sidebar {
+      position: sticky;
+      top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sidebar-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+
+    .sidebar-card h4 {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-soft);
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .source-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 0;
+      font-size: 12.5px;
+      color: var(--ink-2);
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .source-row:last-child {
+      border-bottom: none;
+    }
+
+    .source-row .ico {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--sage);
+      flex-shrink: 0;
+    }
+
+    .source-row .ct {
+      margin-left: auto;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink-soft);
+    }
+
+    .approve-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .approve-stack .btn {
+      width: 100%;
+      justify-content: center;
+      padding: 11px 14px;
+    }
+
+    /* Icons + Toast */
+    .ic {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vertical-align: middle;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      box-shadow: var(--shadow-lift);
+      z-index: 1500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transform: translateY(20px);
+      opacity: 0;
+      transition: all 0.3s;
+      pointer-events: none;
+      max-width: 360px;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast .ic {
+      color: var(--sage-soft);
+      flex-shrink: 0;
+    }
+
+    /* Sentinel feed */
+    .sentinel-feed {
+      margin-top: 18px;
+      padding: 18px 22px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .sentinel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .feed-item {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px dashed var(--line);
+      font-size: 13px;
+    }
+
+    .feed-item:last-child {
+      border-bottom: none;
+    }
+
+    .feed-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .fd-ok {
+      background: var(--sage);
+    }
+
+    .fd-warn {
+      background: var(--terracotta);
+    }
+
+    .fd-info {
+      background: var(--gold);
+    }
+
+    .feed-txt {
+      color: var(--ink-2);
+    }
+
+    .feed-txt b {
+      font-weight: 500;
+    }
+
+    .feed-time {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink-soft);
+    }
+
+    /* Activity Log */
+    .log-filters {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .log-stream {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .log-row {
+      display: grid;
+      grid-template-columns: 110px 110px 1fr auto;
+      gap: 16px;
+      padding: 14px 22px;
+      border-bottom: 1px solid var(--line);
+      align-items: center;
+      transition: background 0.15s;
+    }
+
+    .log-row:hover {
+      background: var(--cream-2);
+    }
+
+    .log-row:last-child {
+      border-bottom: none;
+    }
+
+    .log-row.new {
+      animation: slideIn 0.5s ease both;
+      background: var(--sage-tint);
+    }
+
+    .log-time {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-soft);
+      line-height: 1.3;
+    }
+
+    .log-time .date {
+      display: block;
+      font-size: 10px;
+      color: var(--ink-soft);
+    }
+
+    .log-msg {
+      color: var(--ink-2);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .log-msg b {
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .log-msg .src {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-soft);
+      margin-left: 6px;
+    }
+
+    .log-detail-link {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--sage-deep);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+    }
+
+    .log-detail-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 24, 21, 0.5);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal {
+      background: var(--paper);
+      border-radius: var(--radius-l);
+      width: 100%;
+      max-width: 720px;
+      max-height: 85vh;
+      box-shadow: var(--shadow-modal);
+      display: flex;
+      flex-direction: column;
+      animation: modalIn 0.25s ease;
+      overflow: hidden;
+    }
+
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-head {
+      padding: 22px 28px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .modal-head-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .modal-from-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: var(--ink-mute);
+    }
+
+    .modal-from-line .thread-av {
+      width: 28px;
+      height: 28px;
+      font-size: 11px;
+    }
+
+    .modal-from-line b {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .modal-subject {
+      font-family: var(--display);
+      font-weight: 500;
+      font-size: 22px;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .modal-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-soft);
+      text-align: right;
+      line-height: 1.5;
+      flex-shrink: 0;
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-mute);
+      transition: background 0.15s;
+    }
+
+    .modal-close:hover {
+      background: var(--cream-2);
+      color: var(--ink);
+    }
+
+    .modal-body {
+      padding: 24px 28px;
+      overflow-y: auto;
+      flex: 1;
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--ink-2);
+    }
+
+    .modal-body p {
+      margin-bottom: 12px;
+    }
+
+    .modal-body b {
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .modal-body ul {
+      margin: 8px 0 12px 22px;
+    }
+
+    .modal-body li {
+      margin-bottom: 4px;
+    }
+
+    .modal-foot {
+      border-top: 1px solid var(--line);
+      padding: 16px 28px;
+      background: var(--cream-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .modal-foot-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .compose-form {
+      padding: 0 28px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .compose-row {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 10px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: center;
+    }
+
+    .compose-row label {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
+    .compose-row input {
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 14px;
+      color: var(--ink);
+      width: 100%;
+    }
+
+    .compose-row input::placeholder {
+      color: var(--ink-soft);
+    }
+
+    .compose-row.subject input {
+      font-family: var(--display);
+      font-size: 17px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .compose-body {
+      border: none;
+      outline: none;
+      resize: none;
+      background: transparent;
+      width: 100%;
+      min-height: 220px;
+      padding: 16px 0;
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--ink-2);
+    }
+
+    .compose-body::placeholder {
+      color: var(--ink-soft);
+    }
+
+    .praxis-suggest {
+      margin: 14px 0;
+      padding: 12px 14px;
+      background: var(--sage-tint);
+      border-radius: 10px;
+      border-left: 3px solid var(--sage-deep);
+      font-size: 12.5px;
+      color: var(--sage-deep);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .praxis-suggest .mini-orb {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #A4B097, var(--sage) 60%, var(--sage-deep));
+      flex-shrink: 0;
+    }
+
+    .praxis-suggest b {
+      font-weight: 500;
+    }
+
+    .praxis-suggest button {
+      margin-left: auto;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sage-deep);
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.5);
+      transition: background 0.15s;
+      flex-shrink: 0;
+    }
+
+    .praxis-suggest button:hover {
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    /* Demo panel */
+    .demo-panel {
+      position: fixed;
+      bottom: 20px;
+      left: 268px;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 10px 14px;
+      border-radius: 12px;
+      z-index: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-lift);
+      font-size: 12px;
+      font-family: var(--mono);
+      transition: transform 0.2s;
+    }
+
+    .demo-panel.collapsed {
+      transform: translateX(calc(-100% - 24px));
+    }
+
+    .demo-panel .lbl {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--sage-soft);
+      margin-right: 4px;
+    }
+
+    .demo-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--paper);
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-family: var(--mono);
+      transition: background 0.15s;
+    }
+
+    .demo-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .demo-btn.active {
+      background: var(--sage);
+      border-color: var(--sage);
+    }
+
+    .demo-toggle {
+      position: fixed;
+      bottom: 20px;
+      left: 264px;
+      z-index: 801;
+      background: var(--ink);
+      color: var(--paper);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-lift);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .demo-toggle.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    @media (max-width: 1024px) {
+
+      .investigate-wrap,
+      .investor-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .agent-panel,
+      .draft-sidebar {
+        position: relative;
+        top: 0;
+      }
+
+      .view {
+        padding: 24px 24px 60px;
+      }
+
+      .demo-panel {
+        left: 16px;
+        bottom: 16px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .app {
+        grid-template-columns: 64px 1fr;
+      }
+
+      .brand-text,
+      .ceo-card,
+      .nav-section,
+      .rail-footer,
+      .nav-item span:not(.nav-count) {
+        display: none;
+      }
+
+      .nav-item {
+        justify-content: center;
+        padding: 10px;
+      }
+
+      .nav-count {
+        position: absolute;
+        top: 2px;
+        right: 2px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="app">
+    <aside class="rail">
+      <div class="brand">
+        <div class="orb"></div>
+        <div class="brand-text">
+          <div class="brand-name">Praxis</div>
+          <div class="brand-sub">Chief of Staff</div>
+        </div>
+      </div>
+
+      <div class="ceo-card">
+        <div class="ceo-av">JM</div>
+        <div>
+          <div class="ceo-name">Jordan Mercer</div>
+          <div class="ceo-role">CEO · Lumen Co.</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <div class="nav-section">Workspace</div>
+        <button class="nav-item active" data-view="inbox">
+          <svg class="ic nav-icon" viewBox="0 0 24 24">
+            <path d="M22 12h-6l-2 3h-4l-2-3H2" />
+            <path
+              d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
+          </svg>
+          <span>Inbox</span>
+          <span class="nav-count" id="inboxCount">0</span>
+        </button>
+        <button class="nav-item" data-view="investigate">
+          <svg class="ic nav-icon" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <span>Investigations</span>
+          <span class="nav-count">2</span>
+        </button>
+        <button class="nav-item" data-view="calendar">
+          <svg class="ic nav-icon" viewBox="0 0 24 24">
+            <rect width="18" height="18" x="3" y="4" rx="2" />
+            <path d="M16 2v4M8 2v4M3 10h18" />
+          </svg>
+          <span>Calendar</span>
+        </button>
+        <button class="nav-item" data-view="investor">
+          <svg class="ic nav-icon" viewBox="0 0 24 24">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" />
+          </svg>
+          <span>Investor Update</span>
+          <span class="nav-count">1</span>
+        </button>
+
+        <div class="nav-section" style="margin-top: 8px;">Intelligence</div>
+        <button class="nav-item" data-view="agents">
+          <svg class="ic nav-icon" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M12 1v6M12 17v6M4.22 4.22l4.24 4.24M15.54 15.54l4.24 4.24M1 12h6M17 12h6M4.22 19.78l4.24-4.24M15.54 8.46l4.24-4.24" />
+          </svg>
+          <span>Agents</span>
+          <span class="nav-count">5</span>
+        </button>
+        <button class="nav-item" data-view="log">
+          <svg class="ic nav-icon" viewBox="0 0 24 24">
+            <path d="M8 6h13M8 12h13M8 18h13" />
+            <path d="M3 6h.01M3 12h.01M3 18h.01" />
+          </svg>
+          <span>Activity Log</span>
+          <span class="nav-count" id="logCount">0</span>
+        </button>
+        <button class="nav-item" data-view="sentinel">
+          <svg class="ic nav-icon" viewBox="0 0 24 24">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg>
+          <span>Sentinel</span>
+          <span class="nav-count alert">3</span>
+        </button>
+      </nav>
+
+      <div class="brief-timer" id="briefTimer">
+        <div class="brief-timer-head">
+          <div class="brief-timer-title"><span class="live-dot"></span>Next brief</div>
+          <button class="brief-timer-edit" id="briefTimerEdit">Edit</button>
+        </div>
+        <div class="brief-timer-time">Scheduled <b id="briefScheduleLabel">7:00 AM</b></div>
+        <div class="brief-timer-count" id="briefTimerCount">--:--</div>
+        <div class="brief-timer-sub" id="briefTimerSub">Until next brief</div>
+      </div>
+
+      <div class="rail-footer">
+        <div class="status-row"><span><span class="status-dot"></span>All systems</span><span>OK</span></div>
+        <div class="status-row"><span>Models</span><span>Gemini · 5/5</span></div>
+        <div class="status-row"><span>Last sync</span><span id="lastSync">12s</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="crumbs">
+          <span>Workspace</span>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-now" id="crumbNow">Inbox</span>
+        </div>
+        <div class="topbar-right">
+          <div class="top-time" id="topTime">Mon · 6:58 AM</div>
+          <button class="top-btn" id="composeTopBtn" title="Compose">
+            <svg class="ic" viewBox="0 0 24 24">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+              <path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z" />
+            </svg>
+          </button>
+          <button class="top-btn" id="settingsBtn" title="Settings">
+            <svg class="ic" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M12 1v6M12 17v6M4.22 4.22l4.24 4.24M15.54 15.54l4.24 4.24M1 12h6M17 12h6M4.22 19.78l4.24-4.24M15.54 8.46l4.24-4.24" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="canvas">
+
+        <!-- INBOX -->
+        <section class="view active" data-view="inbox">
+          <div class="view-header">
+            <div>
+              <h1 class="view-title">Good morning, Jordan.</h1>
+              <div class="view-sub">Monday<span class="dot"></span>December 8<span class="dot"></span><span
+                  id="inboxStatus">Waiting for morning brief…</span></div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn btn-ghost" id="refreshBtn"><svg class="ic" viewBox="0 0 24 24">
+                  <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+                  <path d="M21 3v5h-5" />
+                </svg> Refresh</button>
+              <button class="btn btn-ghost" id="composeBtn"><svg class="ic" viewBox="0 0 24 24">
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                  <path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z" />
+                </svg> Compose</button>
+              <button class="btn btn-primary" id="askPraxisBtn"><svg class="ic" viewBox="0 0 24 24">
+                  <path d="M12 5v14M5 12h14" />
+                </svg> Ask Praxis</button>
+            </div>
+          </div>
+
+          <div class="inbox-empty" id="inboxEmpty">
+            <h3>Inbox is quiet.</h3>
+            <p>Praxis runs the morning brief at the time set in your sidebar — pulling revenue, cash, burn, pipeline and
+              team activity, then delivering a 4-bullet summary.</p>
+            <div class="countdown"><span class="live-dot"></span><span>Next brief scheduled for <b
+                  id="inboxScheduleLabel">7:00 AM</b></span></div>
+          </div>
+
+          <div class="brief hidden" id="briefCard">
+            <div class="brief-head">
+              <div>
+                <div class="brief-meta"><span class="from-praxis"><span class="mini-orb"></span>From Praxis · Morning
+                    Brief</span></div>
+                <h2 class="brief-title">Revenue is up, but <em>three enterprise accounts are quietly slipping.</em></h2>
+              </div>
+              <div class="brief-time"><span class="big">7:02</span><span>Dec 8 · 2026</span></div>
+            </div>
+
+            <div class="bullets">
+              <div class="bullet" data-bullet="revenue">
+                <div class="bullet-icon up">↑</div>
+                <div class="bullet-body">
+                  <div class="bullet-head">Revenue up <b>12.4%</b> week-over-week</div>
+                  <div class="bullet-text">$847K booked vs. $753K last week. SMB self-serve driving most of it — <b>34
+                      new logos</b> since Friday.</div>
+                </div>
+                <div class="bullet-cta">View →</div>
+              </div>
+              <div class="bullet" data-bullet="accounts">
+                <div class="bullet-icon warn">!</div>
+                <div class="bullet-body">
+                  <div class="bullet-head">3 enterprise accounts: usage dropped <b>&gt;40%</b></div>
+                  <div class="bullet-text">Anchor, Brightline, and Coastal Logistics. I'm investigating now — will
+                    report by noon. <b>No action needed yet.</b></div>
+                </div>
+                <div class="bullet-cta">Open thread →</div>
+              </div>
+              <div class="bullet" data-bullet="decision">
+                <div class="bullet-icon decision">?</div>
+                <div class="bullet-body">
+                  <div class="bullet-head">Decision needed by EOD: Eng tooling budget</div>
+                  <div class="bullet-text">Sarah Chen requested <b>$40K</b> for new observability stack. I've reviewed
+                    the cost/benefit — recommendation attached. Your call.</div>
+                </div>
+                <div class="bullet-cta">Decide →</div>
+              </div>
+              <div class="bullet" data-bullet="cash">
+                <div class="bullet-icon info">i</div>
+                <div class="bullet-body">
+                  <div class="bullet-head">Cash runway holding at <b>14 months</b></div>
+                  <div class="bullet-text">Burn was $312K (under $340K plan). AP looks clean. Next material event: Q1
+                    SaaS renewals starting Jan 8.</div>
+                </div>
+                <div class="bullet-cta">Details →</div>
+              </div>
+            </div>
+
+            <div class="brief-actions">
+              <button class="btn btn-primary" id="goInvestigate"><svg class="ic" viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg> Why did those 3 accounts drop?</button>
+              <button class="btn btn-ghost" data-investigate="What's our biggest risk this week?"><svg class="ic"
+                  viewBox="0 0 24 24">
+                  <path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0z" />
+                  <path d="M12 8v4M12 16h.01" />
+                </svg> What's our biggest risk this week?</button>
+              <button class="btn btn-ghost" data-investigate="Show the revenue numbers behind today's brief"><svg
+                  class="ic" viewBox="0 0 24 24">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                </svg> Show the numbers</button>
+            </div>
+          </div>
+
+          <div class="threads">
+            <div class="threads-head">
+              <div class="threads-title">Threads</div>
+              <div class="threads-filter">
+                <button class="filter-pill active" data-filter="all">All</button>
+                <button class="filter-pill" data-filter="praxis">From Praxis</button>
+                <button class="filter-pill" data-filter="team">Team</button>
+                <button class="filter-pill" data-filter="external">External</button>
+              </div>
+            </div>
+            <div id="threadList">
+              <div
+                style="padding: 40px; text-align: center; color: var(--ink-soft); font-family: var(--mono); font-size: 12px;">
+                No messages yet — they'll arrive momentarily.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- INVESTIGATE -->
+        <section class="view" data-view="investigate">
+          <div class="view-header">
+            <div>
+              <h1 class="view-title">Investigation</h1>
+              <div class="view-sub">Ask anything<span class="dot"></span>Praxis plans, executes, and reports back</div>
+            </div>
+            <button class="btn btn-ghost" id="resetInvestigation"><svg class="ic" viewBox="0 0 24 24">
+                <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+              </svg> Clear</button>
+          </div>
+
+          <div class="investigate-wrap">
+            <div>
+              <div class="chat" id="chat">
+                <div class="msg msg-praxis">
+                  <div class="who"><span class="mini-orb"></span>Praxis</div>
+                  <p>Good morning. I'm watching <b>14 data streams</b> in real time — Stripe, QuickBooks, HubSpot,
+                    Gmail, Slack, support tickets, and product usage.</p>
+                  <p>Ask me anything about the business. I'll plan an investigation, run it across the right sources,
+                    and report back with findings and recommended actions.</p>
+                </div>
+              </div>
+
+              <div class="input-bar">
+                <div class="input-wrap">
+                  <textarea id="chatInput" rows="1" placeholder="Ask Praxis…"></textarea>
+                  <button class="send-btn" id="sendBtn"><svg class="ic" viewBox="0 0 24 24" style="stroke-width:2">
+                      <path d="m22 2-7 20-4-9-9-4Z" />
+                      <path d="M22 2 11 13" />
+                    </svg></button>
+                </div>
+                <div class="input-hints">
+                  <button class="hint-chip" data-prompt="Why did Anchor, Brightline, and Coastal usage drop?">Why are
+                    those 3 accounts dropping?</button>
+                  <button class="hint-chip" data-prompt="What's our biggest risk this week?">Biggest risk this
+                    week?</button>
+                  <button class="hint-chip" data-prompt="Draft the Friday investor update">Draft Friday investor
+                    update</button>
+                  <button class="hint-chip" data-prompt="Should I approve Sarah's $40K tooling budget?">Approve Sarah's
+                    $40K budget?</button>
+                </div>
+              </div>
+            </div>
+
+            <aside class="card agent-panel">
+              <div class="panel-head">
+                <div class="panel-title">Live Activity</div>
+                <div class="panel-stat"><span class="live-dot"></span>Idle</div>
+              </div>
+              <div class="plan-steps" id="planSteps">
+                <div class="plan-step" style="opacity:.5">
+                  <div class="plan-step-num">·</div>
+                  <div class="plan-step-body">
+                    <div class="plan-step-title">No active plan</div>
+                    <div class="plan-step-meta">Ask a question to begin</div>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- CALENDAR -->
+        <section class="view" data-view="calendar">
+          <div class="view-header">
+            <div>
+              <h1 class="view-title">Praxis's Calendar</h1>
+              <div class="view-sub">Week of Dec 8 — 14<span class="dot"></span>Operating cadence + scheduled tasks</div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn btn-ghost" onclick="showToast('Showing previous week')">← Prev</button>
+              <button class="btn btn-ghost" onclick="showToast('Jumped to today')">Today</button>
+              <button class="btn btn-ghost" onclick="showToast('Showing next week')">Next →</button>
+            </div>
+          </div>
+
+          <div class="cal-grid">
+            <div class="cal-day-head today">
+              <div>Mon</div><span class="num">08</span>
+            </div>
+            <div class="cal-day-head">
+              <div>Tue</div><span class="num">09</span>
+            </div>
+            <div class="cal-day-head">
+              <div>Wed</div><span class="num">10</span>
+            </div>
+            <div class="cal-day-head">
+              <div>Thu</div><span class="num">11</span>
+            </div>
+            <div class="cal-day-head">
+              <div>Fri</div><span class="num">12</span>
+            </div>
+            <div class="cal-day-head">
+              <div>Sat</div><span class="num">13</span>
+            </div>
+            <div class="cal-day-head">
+              <div>Sun</div><span class="num">14</span>
+            </div>
+
+            <div class="cal-col today">
+              <div class="cal-evt evt-brief">
+                <div class="cal-evt-time">07:02 · DAILY</div>
+                <div class="cal-evt-title">Morning Brief</div>
+                <div class="cal-evt-sub">Sent to Jordan</div>
+              </div>
+              <div class="cal-evt evt-sync">
+                <div class="cal-evt-time">10:00 · WEEKLY</div>
+                <div class="cal-evt-title">Leadership Sync</div>
+                <div class="cal-evt-sub">Polling 5 dept heads</div>
+              </div>
+              <div class="cal-evt evt-anomaly">
+                <div class="cal-evt-time">11:14 · ACTIVE</div>
+                <div class="cal-evt-title">Account drop investigation</div>
+                <div class="cal-evt-sub">3 enterprise accounts</div>
+              </div>
+              <div class="cal-evt evt-watch">
+                <div class="cal-evt-time">14:00 — 18:00</div>
+                <div class="cal-evt-title">Continuous monitoring</div>
+                <div class="cal-evt-sub">Sentinel active</div>
+              </div>
+            </div>
+            <div class="cal-col">
+              <div class="cal-evt evt-brief">
+                <div class="cal-evt-time">07:00 · DAILY</div>
+                <div class="cal-evt-title">Morning Brief</div>
+              </div>
+              <div class="cal-evt evt-watch">
+                <div class="cal-evt-time">09:00 — 12:00</div>
+                <div class="cal-evt-title">Pipeline review</div>
+                <div class="cal-evt-sub">HubSpot + Stripe</div>
+              </div>
+              <div class="cal-evt evt-watch">
+                <div class="cal-evt-time">13:00 · TASK</div>
+                <div class="cal-evt-title">Churn risk report</div>
+              </div>
+            </div>
+            <div class="cal-col">
+              <div class="cal-evt evt-brief">
+                <div class="cal-evt-time">07:00 · DAILY</div>
+                <div class="cal-evt-title">Morning Brief</div>
+              </div>
+              <div class="cal-evt evt-watch">
+                <div class="cal-evt-time">10:00 · TASK</div>
+                <div class="cal-evt-title">Cash flow projection</div>
+                <div class="cal-evt-sub">14-month view</div>
+              </div>
+              <div class="cal-evt evt-sync">
+                <div class="cal-evt-time">15:00</div>
+                <div class="cal-evt-title">Eng dept check-in</div>
+              </div>
+            </div>
+            <div class="cal-col">
+              <div class="cal-evt evt-brief">
+                <div class="cal-evt-time">07:00 · DAILY</div>
+                <div class="cal-evt-title">Morning Brief</div>
+              </div>
+              <div class="cal-evt evt-watch">
+                <div class="cal-evt-time">09:30 · TASK</div>
+                <div class="cal-evt-title">Q4 pacing analysis</div>
+              </div>
+              <div class="cal-evt evt-invest">
+                <div class="cal-evt-time">16:00 · PREP</div>
+                <div class="cal-evt-title">Investor update prep</div>
+                <div class="cal-evt-sub">Pulling source material</div>
+              </div>
+            </div>
+            <div class="cal-col">
+              <div class="cal-evt evt-brief">
+                <div class="cal-evt-time">07:00 · DAILY</div>
+                <div class="cal-evt-title">Morning Brief</div>
+              </div>
+              <div class="cal-evt evt-invest">
+                <div class="cal-evt-time">09:00 · WEEKLY</div>
+                <div class="cal-evt-title">Investor Update Draft</div>
+                <div class="cal-evt-sub">Ready for review</div>
+              </div>
+              <div class="cal-evt evt-watch">
+                <div class="cal-evt-time">14:00</div>
+                <div class="cal-evt-title">Weekly retrospective</div>
+              </div>
+            </div>
+            <div class="cal-col">
+              <div class="cal-evt evt-watch">
+                <div class="cal-evt-time">All day</div>
+                <div class="cal-evt-title">Sentinel only</div>
+                <div class="cal-evt-sub">Anomaly watch</div>
+              </div>
+            </div>
+            <div class="cal-col">
+              <div class="cal-evt evt-watch">
+                <div class="cal-evt-time">All day</div>
+                <div class="cal-evt-title">Sentinel only</div>
+                <div class="cal-evt-sub">Anomaly watch</div>
+              </div>
+              <div class="cal-evt evt-brief">
+                <div class="cal-evt-time">20:00</div>
+                <div class="cal-evt-title">Week-ahead prep</div>
+                <div class="cal-evt-sub">For Monday brief</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cal-legend">
+            <div class="legend-item"><span class="legend-sw" style="background:var(--sage-deep)"></span>Daily brief
+            </div>
+            <div class="legend-item"><span class="legend-sw" style="background:#84415A"></span>Team sync</div>
+            <div class="legend-item"><span class="legend-sw" style="background:var(--terracotta)"></span>Active
+              investigation</div>
+            <div class="legend-item"><span class="legend-sw" style="background:var(--gold)"></span>Investor work</div>
+            <div class="legend-item"><span class="legend-sw" style="background:var(--ink-soft)"></span>Continuous
+              monitoring</div>
+          </div>
+        </section>
+
+        <!-- AGENTS -->
+        <section class="view" data-view="agents">
+          <div class="view-header">
+            <div>
+              <h1 class="view-title">The Praxis ensemble.</h1>
+              <div class="view-sub">5 specialized agents<span class="dot"></span>Powered entirely by Gemini<span
+                  class="dot"></span>Coordinated by Praxis</div>
+            </div>
+          </div>
+
+          <div class="agents-grid">
+            <div class="agent-card" data-role="coord">
+              <div class="agent-head">
+                <div class="agent-name">Coordinator</div>
+                <div class="agent-status active"><span class="live-dot"></span>Active</div>
+              </div>
+              <div class="agent-role">Chief Planner</div>
+              <div class="agent-desc">The brain. Receives requests, decides which specialists to dispatch, sequences
+                work, and synthesizes results into a single response.</div>
+              <div class="agent-model"><span>gemini-2.5-pro-thinking</span><span class="ml">Google DeepMind</span></div>
+              <div class="agent-now">Routing to Investigator + Analyst</div>
+            </div>
+            <div class="agent-card" data-role="analyst">
+              <div class="agent-head">
+                <div class="agent-name">Analyst</div>
+                <div class="agent-status active"><span class="live-dot"></span>Computing</div>
+              </div>
+              <div class="agent-role">Numbers &amp; Charts</div>
+              <div class="agent-desc">Runs SQL and Python against financial data. Produces charts, cohort tables, and
+                the hard numbers behind every claim Praxis makes.</div>
+              <div class="agent-model"><span>gemini-2.5-pro + code exec</span><span class="ml">Google DeepMind</span>
+              </div>
+              <div class="agent-now">Computing 30-day cohort retention</div>
+            </div>
+            <div class="agent-card" data-role="comm">
+              <div class="agent-head">
+                <div class="agent-name">Communicator</div>
+                <div class="agent-status idle"><span class="live-dot"
+                    style="background:var(--ink-soft);box-shadow:0 0 0 3px rgba(0,0,0,0.05)"></span>Idle</div>
+              </div>
+              <div class="agent-role">Voice &amp; Tone</div>
+              <div class="agent-desc">Writes in Jordan's voice. Drafts emails, Slack replies, and investor updates.
+                Fine-tuned in-context on 18 months of past writing.</div>
+              <div class="agent-model"><span>gemini-2.5-flash</span><span class="ml">Google DeepMind</span></div>
+              <div class="agent-now">Awaiting draft request</div>
+            </div>
+            <div class="agent-card" data-role="invest">
+              <div class="agent-head">
+                <div class="agent-name">Investigator</div>
+                <div class="agent-status active"><span class="live-dot"></span>Reading</div>
+              </div>
+              <div class="agent-role">Pattern &amp; Context</div>
+              <div class="agent-desc">Reads through Slack channels, support tickets, and call transcripts. Finds
+                patterns no human has time to find.</div>
+              <div class="agent-model"><span>gemini-2.5-pro · 2M context</span><span class="ml">Google DeepMind</span>
+              </div>
+              <div class="agent-now">Scanning 142 support tickets · last 30d</div>
+            </div>
+            <div class="agent-card" data-role="sentinel">
+              <div class="agent-head">
+                <div class="agent-name">Sentinel</div>
+                <div class="agent-status alert"><span class="live-dot"
+                    style="background:var(--terracotta)"></span>Watching</div>
+              </div>
+              <div class="agent-role">Always-On Watchdog</div>
+              <div class="agent-desc">The 24/7 anomaly hunter. Cheap, fast, persistent. Watches every data stream and
+                wakes the Coordinator only when something matters.</div>
+              <div class="agent-model"><span>gemini-2.5-flash-lite</span><span class="ml">Google DeepMind</span></div>
+              <div class="agent-now">14 streams · 3 anomalies flagged today</div>
+            </div>
+          </div>
+
+          <div class="sentinel-feed">
+            <div class="sentinel-head">
+              <div class="threads-title">Sentinel Stream</div>
+              <div class="panel-stat"><span class="live-dot"></span>Live</div>
+            </div>
+            <div class="feed-item">
+              <div class="feed-dot fd-warn"></div>
+              <div class="feed-txt"><b>Stripe:</b> 3 enterprise accounts — usage down &gt;40% in 5 days. <span
+                  style="color:var(--terracotta);font-family:var(--mono);font-size:11px">→ Coordinator notified</span>
+              </div>
+              <div class="feed-time">07:01:42</div>
+            </div>
+            <div class="feed-item">
+              <div class="feed-dot fd-warn"></div>
+              <div class="feed-txt"><b>Stripe:</b> Payment failure pattern · 6 retries · billing window 03:00 UTC</div>
+              <div class="feed-time">06:48:11</div>
+            </div>
+            <div class="feed-item">
+              <div class="feed-dot fd-info"></div>
+              <div class="feed-txt"><b>HubSpot:</b> Mid-market funnel — qualification rate up 18% WoW</div>
+              <div class="feed-time">06:32:09</div>
+            </div>
+            <div class="feed-item">
+              <div class="feed-dot fd-info"></div>
+              <div class="feed-txt"><b>Support:</b> 3 tickets reference "Helix" — competitor mentions clustering</div>
+              <div class="feed-time">05:14:50</div>
+            </div>
+            <div class="feed-item">
+              <div class="feed-dot fd-ok"></div>
+              <div class="feed-txt"><b>QuickBooks:</b> Reconciliation complete — no discrepancies</div>
+              <div class="feed-time">02:00:03</div>
+            </div>
+            <div class="feed-item">
+              <div class="feed-dot fd-ok"></div>
+              <div class="feed-txt"><b>Slack:</b> All channels healthy · no silence anomalies</div>
+              <div class="feed-time">00:15:00</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ACTIVITY LOG -->
+        <section class="view" data-view="log">
+          <div class="view-header">
+            <div>
+              <h1 class="view-title">Activity Log</h1>
+              <div class="view-sub">Everything Praxis has done<span class="dot"></span><span id="logTotalCount">0</span>
+                entries<span class="dot"></span>Live</div>
+            </div>
+            <button class="btn btn-ghost" onclick="showToast('Activity log exported · CSV')">
+              <svg class="ic" viewBox="0 0 24 24">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" x2="12" y1="15" y2="3" />
+              </svg>
+              Export
+            </button>
+          </div>
+
+          <div class="log-filters">
+            <button class="filter-pill active" data-log-filter="all">All</button>
+            <button class="filter-pill" data-log-filter="brief">Daily briefs</button>
+            <button class="filter-pill" data-log-filter="sync">Leadership syncs</button>
+            <button class="filter-pill" data-log-filter="investor">Investor work</button>
+            <button class="filter-pill" data-log-filter="anomaly">Anomalies</button>
+            <button class="filter-pill" data-log-filter="investigation">Investigations</button>
+          </div>
+
+          <div class="log-stream" id="logStream"></div>
+        </section>
+
+        <!-- INVESTOR -->
+        <section class="view" data-view="investor">
+          <div class="view-header">
+            <div>
+              <h1 class="view-title">Friday Investor Update</h1>
+              <div class="view-sub">Draft<span class="dot"></span>Generated by Praxis<span class="dot"></span>Ready for
+                review</div>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-ghost" id="editDraftBtn"><svg class="ic" viewBox="0 0 24 24">
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                  <path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4Z" />
+                </svg> Edit</button>
+              <button class="btn btn-primary" id="approveSend"><svg class="ic" viewBox="0 0 24 24">
+                  <path d="m22 2-7 20-4-9-9-4Z" />
+                  <path d="M22 2 11 13" />
+                </svg> Approve &amp; Send</button>
+            </div>
+          </div>
+
+          <div class="investor-wrap">
+            <article class="draft">
+              <div class="draft-meta"><span class="from-praxis"><span class="mini-orb"></span>Drafted by Praxis · in
+                  Jordan's voice</span></div>
+              <h2 class="draft-subject">Lumen Co · Week of Dec 8 — Steady acceleration, one storm cloud</h2>
+              <div class="draft-to"><b>To:</b> Anna Voss, Marcus Cheng, Priya Devani · <b>From:</b> Jordan Mercer</div>
+
+              <p>Team — short version: we had a strong week on the SMB side, but a small enterprise cluster needs
+                attention. Numbers, then context.</p>
+
+              <h3>The numbers</h3>
+              <ul>
+                <li><b>Revenue:</b> $847K, up 12.4% WoW</li>
+                <li><b>New logos:</b> 34 (vs. 22-week trailing avg of 26)</li>
+                <li><b>Burn:</b> $312K, $28K under plan</li>
+                <li><b>Runway:</b> 14.2 months (unchanged)</li>
+                <li><b>NRR:</b> 108% (down 3pts — see below)</li>
+              </ul>
+
+              <div class="draft-chart">
+                <div class="chart-head">
+                  <div>
+                    <div class="chart-title">Weekly Revenue · last 8 weeks</div>
+                  </div>
+                  <div class="chart-val">$847K</div>
+                </div>
+                <div class="chart-bars">
+                  <div class="bar" style="height: 45%">
+                    <div class="bar-label">w-7</div>
+                  </div>
+                  <div class="bar" style="height: 52%">
+                    <div class="bar-label">w-6</div>
+                  </div>
+                  <div class="bar" style="height: 48%">
+                    <div class="bar-label">w-5</div>
+                  </div>
+                  <div class="bar" style="height: 60%">
+                    <div class="bar-label">w-4</div>
+                  </div>
+                  <div class="bar" style="height: 58%">
+                    <div class="bar-label">w-3</div>
+                  </div>
+                  <div class="bar" style="height: 72%">
+                    <div class="bar-label">w-2</div>
+                  </div>
+                  <div class="bar" style="height: 78%">
+                    <div class="bar-label">w-1</div>
+                  </div>
+                  <div class="bar" style="height: 92%; background: linear-gradient(180deg, var(--gold), #8C6D3F)">
+                    <div class="bar-label" style="color:var(--ink)">now</div>
+                  </div>
+                </div>
+              </div>
+
+              <h3>What's working</h3>
+              <p>SMB self-serve is doing the heavy lifting. The pricing change we shipped Nov 14 is showing through —
+                average ACV on the SMB tier is up $1,400 with no measurable drop in conversion. Activation rate (using
+                the new in-product checklist) is at 71%, our highest ever.</p>
+
+              <h3>What's not</h3>
+              <p>Three enterprise accounts dropped usage by 40%+ this week — Anchor, Brightline, and Coastal Logistics.
+                Investigation traced this to a competitor (Helix) running a beta they were all invited to. Two support
+                tickets and a sales call transcript confirmed it.</p>
+
+              <div class="draft-quote">
+                "Helix's new pricing is hard to ignore — we're piloting it in parallel for the next 30 days but Lumen
+                still owns our core workflow."
+                <cite>— Anchor Industries · support ticket #4471 · Dec 5</cite>
+              </div>
+
+              <p>Our read: this is a beta, not a defection. The retention move is to lean into the integration moat —
+                these accounts have an average of 7 active workflows on Lumen and Helix has zero of them. I've drafted a
+                retention offer and Mike is reaching out personally this week.</p>
+
+              <h3>Next week</h3>
+              <ul>
+                <li>Anchor / Brightline / Coastal — exec outreach</li>
+                <li>Ship the cohort-based pricing experiment (eng on track)</li>
+                <li>Begin Q1 renewal motion — 23 accounts, $2.1M ARR at stake</li>
+              </ul>
+
+              <p>Happy to jump on a call with any of you. Otherwise, see you next Friday.</p>
+
+              <div class="draft-sig">
+                <div class="name">Jordan Mercer</div>
+                <div style="color:var(--ink-mute);font-size:12.5px">CEO · Lumen Co.</div>
+              </div>
+            </article>
+
+            <aside class="draft-sidebar">
+              <div class="sidebar-card">
+                <h4>Source material</h4>
+                <div class="source-row"><span class="ico"></span>Stripe · revenue<span class="ct">8w</span></div>
+                <div class="source-row"><span class="ico"></span>QuickBooks · burn<span class="ct">30d</span></div>
+                <div class="source-row"><span class="ico"></span>HubSpot · pipeline<span class="ct">14d</span></div>
+                <div class="source-row"><span class="ico"></span>Support · tickets<span class="ct">142</span></div>
+                <div class="source-row"><span class="ico"></span>Gong · sales calls<span class="ct">18</span></div>
+                <div class="source-row"><span class="ico"></span>Product · usage<span class="ct">7d</span></div>
+              </div>
+              <div class="sidebar-card">
+                <h4>Voice match</h4>
+                <div
+                  style="display:flex;align-items:center;justify-content:space-between;font-size:13px;margin-bottom:8px">
+                  <span>Tone</span><span style="font-family:var(--mono);font-size:11px;color:var(--sage-deep)">94%
+                    match</span>
+                </div>
+                <div style="height:6px;background:var(--cream-2);border-radius:4px;overflow:hidden;margin-bottom:14px">
+                  <div
+                    style="height:100%;width:94%;background:linear-gradient(90deg,var(--sage),var(--sage-deep));border-radius:4px">
+                  </div>
+                </div>
+                <div style="font-size:12px;color:var(--ink-mute);line-height:1.5">Trained on 84 emails Jordan sent to
+                  this distribution list over the past 18 months.</div>
+              </div>
+              <div class="sidebar-card">
+                <h4>Actions</h4>
+                <div class="approve-stack">
+                  <button class="btn btn-primary" onclick="document.getElementById('approveSend').click()"><svg
+                      class="ic" viewBox="0 0 24 24">
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg> Approve &amp; Send</button>
+                  <button class="btn btn-ghost" onclick="showToast('Praxis is generating revisions…')">Request
+                    revisions</button>
+                  <button class="btn btn-ghost" onclick="showToast('Saved as draft')">Save as draft</button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- SENTINEL -->
+        <section class="view" data-view="sentinel">
+          <div class="view-header">
+            <div>
+              <h1 class="view-title">Sentinel</h1>
+              <div class="view-sub">Always-on anomaly watch<span class="dot"></span>14 streams<span
+                  class="dot"></span><span style="color:var(--terracotta)">3 active alerts</span></div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px">
+            <div class="card" style="padding:20px 22px">
+              <div
+                style="font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);margin-bottom:8px">
+                Streams Watched</div>
+              <div
+                style="font-family:var(--display);font-size:42px;font-weight:500;letter-spacing:-.02em;line-height:1">14
+              </div>
+              <div style="font-size:12px;color:var(--ink-mute);margin-top:4px">Stripe, QuickBooks, HubSpot, Slack,
+                Gmail, +9 more</div>
+            </div>
+            <div class="card" style="padding:20px 22px">
+              <div
+                style="font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);margin-bottom:8px">
+                Anomalies Today</div>
+              <div
+                style="font-family:var(--display);font-size:42px;font-weight:500;letter-spacing:-.02em;line-height:1;color:var(--terracotta)">
+                3</div>
+              <div style="font-size:12px;color:var(--ink-mute);margin-top:4px">2 escalated to Coordinator</div>
+            </div>
+            <div class="card" style="padding:20px 22px">
+              <div
+                style="font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);margin-bottom:8px">
+                Uptime</div>
+              <div
+                style="font-family:var(--display);font-size:42px;font-weight:500;letter-spacing:-.02em;line-height:1">
+                99.98<span style="font-size:24px;color:var(--ink-mute)">%</span></div>
+              <div style="font-size:12px;color:var(--ink-mute);margin-top:4px">last 30 days</div>
+            </div>
+          </div>
+
+          <div class="sentinel-feed" style="margin-top:0">
+            <div class="sentinel-head">
+              <div class="threads-title">Live activity stream</div>
+              <div class="panel-stat"><span class="live-dot"></span>Streaming</div>
+            </div>
+            <div class="feed-item">
+              <div class="feed-dot fd-warn"></div>
+              <div class="feed-txt"><b>Stripe:</b> 3 enterprise accounts — usage down &gt;40% in 5 days. <span
+                  style="color:var(--terracotta);font-family:var(--mono);font-size:11px">→ Coordinator notified ·
+                  investigation opened 07:01</span></div>
+              <div class="feed-time">07:01:42</div>
+            </div>
+            <div class="feed-item">
+              <div class="feed-dot fd-warn"></div>
+              <div class="feed-txt"><b>Stripe:</b> Payment failure pattern · 6 retries · billing window 03:00 UTC. <span
+                  style="color:var(--terracotta);font-family:var(--mono);font-size:11px">→ Coordinator notified</span>
+              </div>
+              <div class="feed-time">06:48:11</div>
+            </div>
+            <div class="feed-item">
+              <div class="feed-dot fd-warn"></div>
+              <div class="feed-txt"><b>Slack:</b> Sarah Chen — silent on #eng for 11 hours (typical avg 22m). <span
+                  style="color:var(--ink-soft);font-family:var(--mono);font-size:11px">→ Watching</span></div>
+              <div class="feed-time">06:35:00</div>
+            </div>
+            <div class="feed-item">
+              <div class="feed-dot fd-info"></div>
+              <div class="feed-txt"><b>HubSpot:</b> Mid-market funnel — qualification rate up 18% WoW</div>
+              <div class="feed-time">06:32:09</div>
+            </div>
+            <div class="feed-item">
+              <div class="feed-dot fd-info"></div>
+              <div class="feed-txt"><b>Support:</b> 3 tickets reference "Helix" — competitor mentions clustering</div>
+              <div class="feed-time">05:14:50</div>
+            </div>
+            <div class="feed-item">
+              <div class="feed-dot fd-ok"></div>
+              <div class="feed-txt"><b>QuickBooks:</b> Reconciliation complete — no discrepancies</div>
+              <div class="feed-time">02:00:03</div>
+            </div>
+            <div class="feed-item">
+              <div class="feed-dot fd-ok"></div>
+              <div class="feed-txt"><b>Slack:</b> All channels healthy · no silence anomalies (overnight)</div>
+              <div class="feed-time">00:15:00</div>
+            </div>
+            <div class="feed-item">
+              <div class="feed-dot fd-ok"></div>
+              <div class="feed-txt"><b>Product:</b> Daily active users · 4,212 · within normal range</div>
+              <div class="feed-time">23:50:00</div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" id="modal"></div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"><svg class="ic" viewBox="0 0 24 24">
+      <path d="M20 6 9 17l-5-5" />
+    </svg><span id="toastMsg">Action complete</span></div>
+
+  <!-- Demo panel -->
+  <div class="demo-panel" id="demoPanel">
+    <span class="lbl">Demo</span>
+    <button class="demo-btn" data-speed="1">Real-time</button>
+    <button class="demo-btn active" data-speed="0.05">Fast ×20</button>
+    <button class="demo-btn" data-speed="0.005">Instant</button>
+    <span style="opacity:0.4">|</span>
+    <button class="demo-btn" id="restartDemo">↻ Restart</button>
+    <button class="demo-btn" id="hideDemo" style="opacity:0.6">✕</button>
+  </div>
+  <button class="demo-toggle" id="demoToggle">⚙</button>
+
+  <script>
+    /* =========================================================
+       PRAXIS — prototype interactivity (V3)
+       ========================================================= */
+
+    // ---------- DEMO TIMING ----------
+    let SPEED = 0.05; // multiplier — 1 = real, 0.05 = 20× faster, 0.005 = instant
+    const REAL_TIMES = { brief: 8, threadStart: 10, threadEvery: 6, logEvery: 4 };
+
+    // ---------- VIEW ROUTING ----------
+    const navItems = document.querySelectorAll('.nav-item');
+    const views = document.querySelectorAll('.view');
+    const crumb = document.getElementById('crumbNow');
+    const viewLabels = { inbox: 'Inbox', investigate: 'Investigations', calendar: 'Calendar', agents: 'Agents', sentinel: 'Sentinel', investor: 'Investor Update', log: 'Activity Log' };
+
+    function setView(name) {
+      navItems.forEach(b => b.classList.toggle('active', b.dataset.view === name));
+      views.forEach(v => v.classList.toggle('active', v.dataset.view === name));
+      crumb.textContent = viewLabels[name] || name;
+      document.querySelector('.canvas').scrollTop = 0;
+    }
+    navItems.forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+    window.setView = setView;
+
+    // ---------- TOAST ----------
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toastMsg');
+    let toastT;
+    function showToast(msg) {
+      toastMsg.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastT);
+      toastT = setTimeout(() => toast.classList.remove('show'), 2400);
+    }
+    window.showToast = showToast;
+
+    // ---------- CLOCK ----------
+    function tickClock() {
+      const t = document.getElementById('topTime');
+      const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      const now = new Date();
+      const h = now.getHours();
+      const m = now.getMinutes().toString().padStart(2, '0');
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      const h12 = ((h + 11) % 12) + 1;
+      t.textContent = `${days[now.getDay()]} · ${h12}:${m} ${ampm}`;
+
+      const ls = document.getElementById('lastSync');
+      if (ls) {
+        let s = parseInt(ls.dataset.s || '12', 10);
+        s = (s + 1) % 60;
+        ls.dataset.s = s;
+        ls.textContent = `${s}s`;
+      }
+    }
+    setInterval(tickClock, 1000);
+    tickClock();
+
+    // ---------- THREAD DATA ----------
+    const THREADS = [
+      {
+        id: 't1', from: 'Praxis', avClass: 'av-praxis', initials: 'Px',
+        tag: '<span class="tag tag-terra">Anomaly</span>',
+        classes: 'alert', folder: 'praxis',
+        subject: 'Stripe payment failure pattern detected',
+        preview: '<b>Stripe payment failure pattern detected —</b> 6 retries on similar billing window. Investigating cause.',
+        timeShort: '2 min ago',
+        body: `<p><b>Anomaly detected at 06:48:11.</b></p>
+      <p>Sentinel flagged 6 payment retries clustering in the 03:00 UTC billing window. All 6 retries hit the same Stripe error code (<code style="font-family:var(--mono);font-size:12px;background:var(--cream-2);padding:1px 5px;border-radius:4px">card_declined / insufficient_funds</code>) but across 6 different customers.</p>
+      <p>This isn't customer-side. The clustering signature looks like our billing job is firing slightly before some recurring auths refresh. Likely a 4–6 hour offset issue.</p>
+      <p><b>I've already done the following:</b></p>
+      <ul>
+        <li>Paused the next billing cycle for the 6 affected accounts (no double-charge risk)</li>
+        <li>Opened a ticket with eng on-call (Mike Reyes acknowledged)</li>
+        <li>Flagged the pattern for inclusion in tomorrow's brief</li>
+      </ul>
+      <p><b>No action required from you</b> — surfacing for visibility. Will close out when eng pushes the fix.</p>` },
+
+      {
+        id: 't2', from: 'Sarah Chen', avClass: 'av-sarah', initials: 'SC',
+        tag: '<span class="tag tag-mute">Eng</span>',
+        classes: 'unread', folder: 'team',
+        subject: 'Re: tooling budget — updated proposal',
+        preview: 'Re: tooling budget — <b>updated proposal with vendor comparison.</b> Praxis already has the doc.',
+        timeShort: '38 min ago',
+        body: `<p>Hey Jordan,</p>
+      <p>Updated the budget proposal with the vendor comparison Praxis suggested — Datadog vs. Honeycomb vs. our current pieced-together stack. <b>TL;DR: Datadog wins on TCO once you factor in eng time saved.</b></p>
+      <p>Praxis already has the doc and ran a cost/benefit pass. Curious what it told you in this morning's brief.</p>
+      <p>The big number for me: we're losing roughly <b>22 hours/week of eng time to alert noise</b> from our current setup. At our loaded cost, that's $206K/year. Datadog's $40K (1-year contract) pays for itself in ~5 months.</p>
+      <p>Happy to walk through it whenever, but I think this is a no-brainer.</p>
+      <p>— Sarah</p>` },
+
+      {
+        id: 't3', from: 'Praxis', avClass: 'av-praxis', initials: 'Px',
+        tag: '<span class="tag tag-sage">Weekly</span>',
+        classes: 'unread', folder: 'praxis',
+        subject: 'Monday leadership sync prep',
+        preview: '<b>Monday leadership sync prep —</b> I\'ve pinged each dept head. 4 of 5 have responded. Memo draft attached.',
+        timeShort: '1 hr ago',
+        body: `<p>Good morning. I ran the Monday leadership sync polling at 9:00 AM as scheduled. Here's where we stand for your 10:00 AM:</p>
+      <p><b>Department responses (4 of 5 received):</b></p>
+      <ul>
+        <li><b>Sarah Chen (Eng):</b> Shipped pricing experiment infra. Tooling proposal in your inbox. 2 hires closing this week.</li>
+        <li><b>Mike Reyes (Sales):</b> Q4 pacing 94% to plan. Anchor / Brightline at risk — see anomaly thread.</li>
+        <li><b>Rachel Tan (Support):</b> Ticket volume normal. <b>Flag: 3 tickets reference Helix this week.</b></li>
+        <li><b>David Park (Finance):</b> Books closed. Burn under plan. Q1 renewals motion starting Jan 8.</li>
+        <li><b>Marcus Webb (Product):</b> No response yet (still mid-launch week, expected).</li>
+      </ul>
+      <p><b>Conflicts I'm flagging:</b></p>
+      <ul>
+        <li>Sales wants integration priority on Slack/Teams (for enterprise). Eng has it scheduled for Q1. Worth discussing today.</li>
+        <li>Support's Helix mentions overlap exactly with Sales' at-risk accounts. Same investigation.</li>
+      </ul>
+      <p>Full memo draft attached. Want me to pre-send it to attendees, or wait for your review?</p>` },
+
+      {
+        id: 't4', from: 'Mike Reyes', avClass: 'av-mike', initials: 'MR',
+        tag: '<span class="tag tag-mute">Sales</span>',
+        classes: '', folder: 'team',
+        subject: 'Q4 forecast looking good',
+        preview: 'Forecast looks good for Q4 close. <b>Two enterprise deals at risk —</b> Praxis flagged these earlier.',
+        timeShort: '2 hrs ago',
+        body: `<p>Jordan,</p>
+      <p>Q4 forecast is in solid shape — 94% of plan with 3 weeks to go. Top of the funnel is healthy.</p>
+      <p>Two flags:</p>
+      <ul>
+        <li><b>Anchor &amp; Brightline:</b> Usage anomaly Praxis caught. I've got intros warm with both COOs from Q3 — will reach out personally today.</li>
+        <li><b>Coastal Logistics:</b> Renewal due in 5 weeks. Their CSM is on PTO until Wed.</li>
+      </ul>
+      <p>Let me know if you want to dial in on any specific account before Friday.</p>
+      <p>Mike</p>` },
+
+      {
+        id: 't5', from: 'Rachel Tan', avClass: 'av-rachel', initials: 'RT',
+        tag: '<span class="tag tag-mute">Support</span>',
+        classes: '', folder: 'team',
+        subject: 'Helix mentions in tickets this week',
+        preview: '3 customers mentioned <b>"Helix"</b> (competitor) in tickets this week — sharing transcripts.',
+        timeShort: '3 hrs ago',
+        body: `<p>FYI — flagging because Praxis already pinged me about this.</p>
+      <p>Three different customers mentioned <b>Helix</b> in tickets in the last 7 days. Two of them are Anchor and Brightline (which we know about from the usage drop). The third is a smaller mid-market account, North Star Freight.</p>
+      <p>Common thread: <b>Helix's new pricing model</b>. They're undercutting our enterprise tier by ~30% on per-seat — but they don't have our workflow depth, and every customer who's brought it up has said as much.</p>
+      <p>Praxis already has the full transcripts. Pulling them into a doc for the leadership sync.</p>
+      <p>— Rachel</p>` },
+
+      {
+        id: 't6', from: 'Anna Voss · Sequoia', avClass: 'av-investor', initials: 'AV',
+        tag: '<span class="tag tag-gold">Investor</span>',
+        classes: '', folder: 'external',
+        subject: 'Looking forward to Friday\'s update',
+        preview: 'Looking forward to Friday\'s update. Any preview on the Anchor situation?',
+        timeShort: 'Yesterday',
+        body: `<p>Jordan,</p>
+      <p>Hope you had a good weekend. Looking forward to Friday's update.</p>
+      <p>I heard through the grapevine that Helix is closing their Series B at $400M post — saw Anchor in their reference list. Anything you can share before Friday on whether that's a real concern for us?</p>
+      <p>Not trying to corner you, just want to be helpful if there's a play to run.</p>
+      <p>Anna</p>` },
+
+      {
+        id: 't7', from: 'QuickBooks', avClass: 'av-system', initials: '●',
+        tag: '<span class="tag tag-mute">System</span>',
+        classes: '', folder: 'external',
+        subject: 'Monthly reconciliation complete',
+        preview: 'Monthly reconciliation complete. <b>Praxis verified —</b> no discrepancies.',
+        timeShort: 'Yesterday',
+        body: `<p>Monthly reconciliation for November complete.</p>
+      <p><b>Status:</b> All accounts balanced.</p>
+      <p><b>Praxis verification:</b> Cross-checked QuickBooks ledger against Stripe gross + bank deposits. No discrepancies.</p>
+      <p>Full report available in your Praxis &gt; Activity Log.</p>` },
+    ];
+
+    let arrivedThreads = [];
+    let activeFilter = 'all';
+    let briefArrived = false;
+    const threadList = document.getElementById('threadList');
+
+    function renderThreads() {
+      const list = arrivedThreads.map(id => THREADS.find(t => t.id === id)).filter(t => activeFilter === 'all' || t.folder === activeFilter);
+
+      if (list.length === 0) {
+        threadList.innerHTML = `<div style="padding: 40px; text-align: center; color: var(--ink-soft); font-family: var(--mono); font-size: 12px;">${arrivedThreads.length === 0 ? "No messages yet — they'll arrive momentarily." : 'No messages in this folder.'}</div>`;
+        return;
+      }
+
+      threadList.innerHTML = list.map(t => `
+    <div class="thread ${t.classes}${t._isNew ? ' arriving' : ''}" data-tid="${t.id}">
+      <div class="thread-av ${t.avClass}">${t.initials}</div>
+      <div class="thread-body">
+        <div class="thread-head"><span class="thread-from">${t.from}</span>${t.tag}</div>
+        <div class="thread-sub">${t.preview}</div>
+      </div>
+      <div class="thread-time">${t.timeShort}</div>
+    </div>`).join('');
+
+      threadList.querySelectorAll('.thread').forEach(el => {
+        el.addEventListener('click', () => openThread(el.dataset.tid));
+      });
+      arrivedThreads.forEach(id => { const t = THREADS.find(x => x.id === id); if (t) t._isNew = false; });
+    }
+
+    function arriveThread(id) {
+      if (arrivedThreads.includes(id)) return;
+      const t = THREADS.find(x => x.id === id);
+      if (!t) return;
+      t._isNew = true;
+      arrivedThreads.push(id);
+      updateInboxCount();
+      renderThreads();
+      const badge = document.getElementById('inboxCount');
+      badge.classList.add('bump');
+      setTimeout(() => badge.classList.remove('bump'), 500);
+      showToast(`New: ${t.from} — ${t.subject}`);
+      logEvent(t.from === 'Praxis' ? 'anomaly' : 'inbox', `Message arrived: <b>${t.subject}</b> · from ${t.from}`, t.from === 'Praxis' ? 'Coordinator' : 'Inbox');
+    }
+
+    function updateInboxCount() {
+      const unread = arrivedThreads.length + (briefArrived ? 1 : 0);
+      document.getElementById('inboxCount').textContent = unread;
+    }
+
+    document.querySelectorAll('.threads-filter .filter-pill').forEach(p => {
+      p.addEventListener('click', () => {
+        document.querySelectorAll('.threads-filter .filter-pill').forEach(x => x.classList.remove('active'));
+        p.classList.add('active');
+        activeFilter = p.dataset.filter;
+        renderThreads();
+      });
+    });
+
+    // ---------- MODAL ----------
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modal = document.getElementById('modal');
+
+    function closeModal() { modalBackdrop.classList.remove('show'); }
+    modalBackdrop.addEventListener('click', e => { if (e.target === modalBackdrop) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && modalBackdrop.classList.contains('show')) closeModal(); });
+
+    function openThread(id) {
+      const t = THREADS.find(x => x.id === id);
+      if (!t) return;
+      t.classes = t.classes.replace(/\bunread\b/, '').trim();
+      renderThreads();
+
+      modal.innerHTML = `
+    <div class="modal-head">
+      <div class="modal-head-text">
+        <div class="modal-from-line">
+          <span class="thread-av ${t.avClass}">${t.initials}</span>
+          <span><b>${t.from}</b> · to Jordan Mercer</span>
+        </div>
+        <h2 class="modal-subject">${t.subject}</h2>
+      </div>
+      <div style="display:flex;gap:6px;align-items:flex-start">
+        <div class="modal-meta">${t.timeShort}<br/><span style="opacity:0.6">via Praxis Mail</span></div>
+        <button class="modal-close" id="modalClose"><svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+    </div>
+    <div class="modal-body">${t.body}</div>
+    <div class="modal-foot">
+      <div class="modal-foot-actions">
+        <button class="btn btn-primary" onclick="composeReply('${t.id}')"><svg class="ic" viewBox="0 0 24 24"><polyline points="9 17 4 12 9 7"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/></svg> Reply</button>
+        <button class="btn btn-ghost" onclick="showToast('Forwarded')">Forward</button>
+        <button class="btn btn-ghost" onclick="showToast('Archived')">Archive</button>
+      </div>
+      <button class="btn btn-ghost" onclick="askPraxisAbout('${t.id}')"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg> Ask Praxis about this</button>
+    </div>`;
+      modalBackdrop.classList.add('show');
+      document.getElementById('modalClose').addEventListener('click', closeModal);
+    }
+
+    function openCompose(prefill) {
+      const data = prefill || { to: '', subject: '', body: '', praxisHint: null };
+      modal.innerHTML = `
+    <div class="modal-head">
+      <div class="modal-head-text">
+        <div class="modal-from-line">
+          <span class="thread-av" style="background:linear-gradient(135deg,var(--gold),var(--terracotta))">JM</span>
+          <span><b>New message</b> · from Jordan Mercer</span>
+        </div>
+      </div>
+      <button class="modal-close" id="modalClose"><svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="compose-form">
+      <div class="compose-row"><label>To</label><input id="cmpTo" type="text" placeholder="recipient@company.com" value="${escapeAttr(data.to)}" /></div>
+      <div class="compose-row"><label>Cc</label><input id="cmpCc" type="text" placeholder="optional" /></div>
+      <div class="compose-row subject"><label>Subject</label><input id="cmpSubject" type="text" placeholder="Subject line" value="${escapeAttr(data.subject)}" /></div>
+      ${data.praxisHint ? `
+        <div class="praxis-suggest">
+          <span class="mini-orb"></span>
+          <div><b>Praxis suggestion:</b> ${data.praxisHint}</div>
+          <button onclick="acceptPraxisDraft()">Use draft</button>
+        </div>` : ''}
+      <textarea class="compose-body" id="cmpBody" placeholder="Write your message…">${escapeText(data.body)}</textarea>
+    </div>
+    <div class="modal-foot">
+      <div class="modal-foot-actions">
+        <button class="btn btn-primary" onclick="sendCompose()"><svg class="ic" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg> Send</button>
+        <button class="btn btn-ghost" onclick="showToast('Saved to drafts'); closeModal()">Save draft</button>
+        <button class="btn btn-ghost" onclick="closeModal()">Discard</button>
+      </div>
+      <button class="btn btn-ghost" onclick="praxisAssist()"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m12 8 1.5 3L17 12l-3.5 1L12 16l-1.5-3L7 12l3.5-1z"/></svg> Ask Praxis to draft</button>
+    </div>`;
+      modalBackdrop.classList.add('show');
+      document.getElementById('modalClose').addEventListener('click', closeModal);
+    }
+
+    function escapeAttr(s) { return (s || '').replace(/"/g, '&quot;'); }
+    function escapeText(s) { return (s || '').replace(/</g, '&lt;'); }
+
+    window.composeReply = function (threadId) {
+      const t = THREADS.find(x => x.id === threadId);
+      if (!t) return;
+      closeModal();
+      setTimeout(() => {
+        openCompose({
+          to: guessEmail(t.from),
+          subject: 'Re: ' + t.subject,
+          body: '',
+          praxisHint: getPraxisHintForReply(t),
+        });
+      }, 150);
+    };
+
+    function guessEmail(from) {
+      const name = from.split('·')[0].trim();
+      if (name === 'Praxis') return 'praxis@lumen.co';
+      if (name === 'QuickBooks') return 'noreply@quickbooks.com';
+      if (from.includes('Sequoia')) return 'anna@sequoiacap.com';
+      return name.toLowerCase().replace(/\s+/g, '.') + '@lumen.co';
+    }
+
+    function getPraxisHintForReply(t) {
+      if (t.id === 't6') return 'I can draft a measured response that acknowledges Helix without disclosing too much. Want me to?';
+      if (t.id === 't2') return 'I recommend approving with a 1-year contract instead of 2 — saves flexibility. Want me to write the reply?';
+      if (t.id === 't1') return 'Eng is on it. Want me to draft a short "noted, thanks" so it doesn\'t feel unread?';
+      return 'Want me to draft a reply based on context I already have?';
+    }
+
+    window.acceptPraxisDraft = function () {
+      const subject = document.getElementById('cmpSubject').value;
+      const body = document.getElementById('cmpBody');
+      if (subject.includes('Anchor') || subject.toLowerCase().includes('friday') || subject.toLowerCase().includes('update')) {
+        body.value = `Anna —\n\nGood to hear from you. On the Helix question: yes, we're aware. Three accounts (including Anchor) are piloting their beta. We caught it via usage telemetry on Monday and we're already in motion — Mike is doing exec outreach this week.\n\nMy read: this is a trial, not a defection. All three have 6+ active integrations on us; Helix has none of them. Switching cost is real.\n\nI'll go deeper on Friday. Short answer for now: watching closely, not panicking.\n\nJordan`;
+      } else if (subject.toLowerCase().includes('tooling') || subject.toLowerCase().includes('budget')) {
+        body.value = `Sarah —\n\nApproved. One ask: let's do a 1-year contract instead of 2. Gives us an exit if eng grows past 12 (price tier jumps there per the comparison).\n\nMove on it whenever — Praxis already has budget headroom flagged in finance.\n\nJordan`;
+      } else {
+        body.value = `Noted — thanks for the heads up. Will follow up if anything changes on my side.\n\nJordan`;
+      }
+      showToast('Praxis drafted in your voice · 94% match');
+      logEvent('investor', 'Communicator drafted reply · ' + (subject || 'in compose window'), 'Communicator');
+    };
+
+    window.praxisAssist = function () {
+      const subject = document.getElementById('cmpSubject').value || 'this email';
+      showToast('Praxis is drafting…');
+      setTimeout(() => {
+        const form = document.querySelector('.compose-form');
+        const existing = form.querySelector('.praxis-suggest');
+        if (existing) existing.remove();
+        const hint = document.createElement('div');
+        hint.className = 'praxis-suggest';
+        hint.innerHTML = `<span class="mini-orb"></span><div><b>Praxis:</b> I can draft "${subject}" based on context from your last 30 days. Ready when you are.</div><button onclick="acceptPraxisDraft()">Use draft</button>`;
+        form.insertBefore(hint, form.querySelector('.compose-body'));
+      }, 600);
+    };
+
+    window.sendCompose = function () {
+      const to = document.getElementById('cmpTo').value.trim();
+      if (!to) { showToast('Add a recipient first'); return; }
+      const subj = document.getElementById('cmpSubject').value || '(no subject)';
+      showToast(`Sent · ${to}`);
+      logEvent('inbox', `<b>Sent:</b> "${subj}" → ${to}`, 'Jordan');
+      closeModal();
+    };
+
+    window.askPraxisAbout = function (threadId) {
+      const t = THREADS.find(x => x.id === threadId);
+      if (!t) return;
+      closeModal();
+      setTimeout(() => {
+        setView('investigate');
+        setTimeout(() => runInvestigation(`Help me think about: ${t.subject}`), 220);
+      }, 200);
+    };
+
+    // ---------- TOP BUTTONS ----------
+    document.getElementById('composeBtn').addEventListener('click', () => openCompose());
+    document.getElementById('composeTopBtn').addEventListener('click', () => openCompose());
+    document.getElementById('refreshBtn').addEventListener('click', () => {
+      showToast('Praxis is re-syncing all data streams…');
+      const btn = document.getElementById('refreshBtn');
+      btn.style.opacity = '0.5'; btn.style.pointerEvents = 'none';
+      setTimeout(() => { btn.style.opacity = ''; btn.style.pointerEvents = ''; showToast('All streams synced · 14/14 healthy'); }, 1100);
+    });
+    document.getElementById('askPraxisBtn').addEventListener('click', () => setView('investigate'));
+    document.getElementById('settingsBtn').addEventListener('click', () => showToast('Settings · coming soon'));
+
+    // ---------- BRIEF DELIVERY ----------
+    function deliverBrief() {
+      if (briefArrived) return;
+      briefArrived = true;
+      document.getElementById('inboxEmpty').style.display = 'none';
+      const briefCard = document.getElementById('briefCard');
+      briefCard.classList.remove('hidden');
+      briefCard.style.animation = 'msgIn 0.6s ease';
+      document.getElementById('inboxStatus').textContent = '3 items need your attention';
+      updateInboxCount();
+      const badge = document.getElementById('inboxCount');
+      badge.classList.add('bump');
+      setTimeout(() => badge.classList.remove('bump'), 500);
+      showToast('Morning brief from Praxis · ready');
+      logEvent('brief', '<b>Morning Brief delivered</b> to Jordan · 4 bullets · 1 decision needed', 'Coordinator');
+    }
+
+    document.querySelectorAll('.bullet').forEach(b => {
+      b.addEventListener('click', () => {
+        const type = b.dataset.bullet;
+        setView('investigate');
+        setTimeout(() => {
+          if (type === 'accounts') runInvestigation('Why did Anchor, Brightline, and Coastal usage drop?');
+          else if (type === 'decision') runInvestigation("Should I approve Sarah's $40K tooling budget?");
+          else if (type === 'revenue') runInvestigation('Show the revenue numbers behind today\'s brief');
+          else if (type === 'cash') runInvestigation('Tell me more about cash runway and burn');
+        }, 220);
+      });
+    });
+
+    document.getElementById('goInvestigate').addEventListener('click', () => {
+      setView('investigate');
+      setTimeout(() => runInvestigation('Why did Anchor, Brightline, and Coastal usage drop?'), 220);
+    });
+    document.querySelectorAll('[data-investigate]').forEach(b => {
+      b.addEventListener('click', () => {
+        setView('investigate');
+        setTimeout(() => runInvestigation(b.dataset.investigate), 220);
+      });
+    });
+
+    // ---------- INVESTIGATION ----------
+    const chat = document.getElementById('chat');
+    const input = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const planSteps = document.getElementById('planSteps');
+    const panelStat = document.querySelector('.agent-panel .panel-stat');
+
+    input.addEventListener('input', () => {
+      input.style.height = 'auto';
+      input.style.height = Math.min(80, input.scrollHeight) + 'px';
+    });
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submitChat(); }
+    });
+    sendBtn.addEventListener('click', submitChat);
+    document.querySelectorAll('.hint-chip').forEach(c => c.addEventListener('click', () => runInvestigation(c.dataset.prompt)));
+    document.getElementById('resetInvestigation').addEventListener('click', () => {
+      chat.innerHTML = `<div class="msg msg-praxis"><div class="who"><span class="mini-orb"></span>Praxis</div><p>Cleared. What would you like to investigate?</p></div>`;
+      resetPlanPanel();
+    });
+
+    function submitChat() {
+      const v = input.value.trim();
+      if (!v) return;
+      input.value = ''; input.style.height = 'auto';
+      runInvestigation(v);
+    }
+    function addUserMsg(text) {
+      const el = document.createElement('div');
+      el.className = 'msg msg-user';
+      el.textContent = text;
+      chat.appendChild(el);
+      scrollChatIntoView();
+    }
+    function addPraxisMsg(htmlInner) {
+      const el = document.createElement('div');
+      el.className = 'msg msg-praxis';
+      el.innerHTML = `<div class="who"><span class="mini-orb"></span>Praxis</div>${htmlInner}`;
+      chat.appendChild(el);
+      scrollChatIntoView();
+      return el;
+    }
+    function scrollChatIntoView() {
+      setTimeout(() => {
+        const canvas = document.querySelector('.canvas');
+        canvas.scrollTo({ top: canvas.scrollHeight, behavior: 'smooth' });
+      }, 60);
+    }
+    function resetPlanPanel() {
+      planSteps.innerHTML = `<div class="plan-step" style="opacity:.5"><div class="plan-step-num">·</div><div class="plan-step-body"><div class="plan-step-title">No active plan</div><div class="plan-step-meta">Ask a question to begin</div></div></div>`;
+      panelStat.innerHTML = '<span class="live-dot"></span>Idle';
+    }
+
+    const SCENARIOS = {
+      drop: {
+        plan: [
+          { title: 'Plan investigation', agent: 'coord', meta: 'Decomposing question into sub-queries', dur: 700 },
+          { title: 'Pull usage data', agent: 'analyst', meta: 'Stripe API · 3 accounts · 30d', dur: 1200 },
+          { title: 'Scan support tickets', agent: 'invest', meta: 'Gemini long-context · 142 tickets', dur: 1500, fail: true, retry: 'switched to Gong transcript scan' },
+          { title: 'Check sales call notes', agent: 'invest', meta: 'Gong · 18 calls last 30d', dur: 1100 },
+          { title: 'Cross-reference findings', agent: 'coord', meta: 'Correlating signals across sources', dur: 900 },
+          { title: 'Draft retention memo', agent: 'comm', meta: "In Jordan's voice · ~140 words", dur: 1000 },
+        ],
+        response: `<p><b>Root cause found.</b> All three accounts — Anchor, Brightline, Coastal — joined <b>Helix's</b> closed beta the week of Nov 25.</p>
+      <div class="findings"><div class="lbl">Cross-source confirmation</div>Two support tickets reference Helix by name. One sales-call transcript captures Brightline's COO asking about Helix's pricing comparison. Usage drop pattern is identical across the three (-44%, -41%, -47%) — too clean for coincidence.</div>
+      <div class="quote">Helix's new pricing is hard to ignore — we're piloting it in parallel for the next 30 days but Lumen still owns our core workflow.<cite>— Anchor Industries · ticket #4471</cite></div>
+      <p><b>My read:</b> these are pilots, not defections. All three have 6+ active workflows on Lumen; Helix has zero of those integrations.</p>
+      <p><b>Recommended action:</b> I've drafted a retention outreach email (warm, no panic) and a 90-day integration credit memo. Mike Reyes can send by EOD.</p>
+      <div class="approval">
+        <button class="btn btn-primary" onclick="approveAction('Approved · outreach queued · Mike notified')"><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Approve outreach</button>
+        <button class="btn btn-ghost" onclick="openCompose({to:'coo@anchor.com', subject:'Checking in', body:'', praxisHint:'Draft is ready — based on the retention memo I prepared.'})">Review draft</button>
+        <button class="btn btn-ghost" onclick="showToast('Snoozed for 4 hours')">Snooze</button>
+      </div>`
+      },
+      risk: {
+        plan: [
+          { title: 'Scan all data streams', agent: 'sentinel', meta: 'gemini-2.5-flash-lite · 14 streams', dur: 900 },
+          { title: 'Rank by severity', agent: 'coord', meta: 'Weighted by $ impact + horizon', dur: 700 },
+          { title: 'Pull historical baselines', agent: 'analyst', meta: 'Compare to trailing 12w', dur: 1000 },
+          { title: 'Synthesize', agent: 'coord', meta: 'Top 3 risks · with proposed action', dur: 800 },
+        ],
+        response: `<p>Top risks this week, in order:</p>
+      <div class="findings"><div class="lbl">1 · Enterprise churn signal</div>Three accounts (Anchor, Brightline, Coastal) piloting Helix. ~$420K ARR exposed. <b>Action queued.</b></div>
+      <div class="findings" style="background:var(--gold-soft);border-left-color:var(--gold);margin-top:8px"><div class="lbl" style="color:#7B5E2E">2 · Payment retry pattern</div>Stripe flagged 6 retries in the same 03:00 UTC window — likely a billing config issue, not customer-side. Eng investigating.</div>
+      <div class="findings" style="background:var(--cream-3);border-left-color:var(--ink-soft);margin-top:8px"><div class="lbl" style="color:var(--ink-mute)">3 · Sarah Chen silent on Slack</div>11 hours of no messages on #eng (her avg gap is 22 min). Possibly just heads-down on the tooling proposal — but flagging.</div>
+      <p style="margin-top:12px"><b>Nothing else above noise floor.</b> Cash, hiring, security all green.</p>`
+      },
+      budget: {
+        plan: [
+          { title: "Read Sarah's proposal", agent: 'invest', meta: 'Drive doc · 6 pages', dur: 900 },
+          { title: 'Compare vendor options', agent: 'analyst', meta: '3 vendors · TCO 24mo', dur: 1100 },
+          { title: 'Check budget headroom', agent: 'analyst', meta: 'QuickBooks · Q4 opex', dur: 800 },
+          { title: 'Estimate ROI vs current', agent: 'analyst', meta: 'Incident hours saved', dur: 900 },
+          { title: 'Form recommendation', agent: 'coord', meta: 'Going / not-going', dur: 600 },
+        ],
+        response: `<p><b>Recommendation: approve, with one tweak.</b></p>
+      <div class="findings"><div class="lbl">Analysis summary</div>Sarah's vendor pick (Datadog) is solid. 24-month TCO is $96K vs. current pieced-together stack at $58K — but current setup costs eng <b>~22 hours/week</b> in alerting noise. At our $180/hr loaded eng cost, that's $206K/yr in time. <b>Net positive in ~5 months.</b></div>
+      <p>Budget headroom: Q4 opex is $84K under plan, so the $40K fits comfortably without touching reserves.</p>
+      <p><b>The tweak:</b> 1-year contract instead of 2. Gives you an exit if the eng team grows past 12 (the price tier jumps there). I've flagged this in the comment thread on Sarah's doc.</p>
+      <div class="approval">
+        <button class="btn btn-primary" onclick="approveAction('Approved · Sarah notified')"><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Approve $40K (1yr)</button>
+        <button class="btn btn-ghost" onclick="openCompose({to:'sarah.chen@lumen.co', subject:'Follow-up on tooling budget', body:'', praxisHint:'Let me draft a follow-up question for Sarah.'})">Ask Sarah a follow-up</button>
+      </div>`
+      },
+      investor: {
+        plan: [
+          { title: 'Pull weekly metrics', agent: 'analyst', meta: 'Stripe + QuickBooks + HubSpot', dur: 1100 },
+          { title: 'Generate revenue chart', agent: 'analyst', meta: 'Python · 8w bars', dur: 900 },
+          { title: 'Surface customer voices', agent: 'invest', meta: 'Gong + support · 30d', dur: 1300 },
+          { title: "Match Jordan's voice", agent: 'comm', meta: 'In-context on 84 past emails', dur: 1200 },
+          { title: 'Assemble draft', agent: 'coord', meta: 'Subject + body + sign-off', dur: 700 },
+        ],
+        response: `<p>Friday investor update drafted — based on this week's numbers and 3 customer quotes pulled from support + sales calls.</p>
+      <p>It's in your Investor Update tab, ready to review. <b>Voice-match score: 94%</b>.</p>
+      <div class="approval"><button class="btn btn-primary" onclick="setView('investor')"><svg class="ic" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg> Open the draft</button></div>`
+      },
+      default: {
+        plan: [
+          { title: 'Parse question', agent: 'coord', meta: 'Identifying scope and sources', dur: 700 },
+          { title: 'Search workspaces', agent: 'invest', meta: 'Drive · Slack · Gmail', dur: 1100 },
+          { title: 'Compute relevant numbers', agent: 'analyst', meta: 'Last 30d', dur: 900 },
+          { title: 'Compose answer', agent: 'coord', meta: 'Synthesizing', dur: 700 },
+        ],
+        response: `<p>Here's what I have across our data sources. <b>Short answer:</b> things look stable on this dimension, but give me one more specifying detail and I'll go deeper.</p>
+      <p>For the demo, try one of the suggested prompts — those have full multi-source scenarios behind them.</p>`
+      }
+    };
+
+    function pickScenario(q) {
+      const x = q.toLowerCase();
+      if (/anchor|bright|coastal|drop|dip|churn|usage/.test(x)) return 'drop';
+      if (/risk|biggest|priority|attention/.test(x)) return 'risk';
+      if (/sarah|budget|40k|tooling|approve/.test(x)) return 'budget';
+      if (/investor|update|friday|draft/.test(x) && !/email|message/.test(x)) return 'investor';
+      return 'default';
+    }
+
+    let busy = false;
+    async function runInvestigation(prompt) {
+      if (busy) return;
+      busy = true;
+      setView('investigate');
+      addUserMsg(prompt);
+
+      const key = pickScenario(prompt);
+      const scenario = SCENARIOS[key];
+
+      planSteps.innerHTML = '';
+      panelStat.innerHTML = '<span class="live-dot"></span>Working';
+
+      scenario.plan.forEach((step, i) => {
+        const el = document.createElement('div');
+        el.className = 'plan-step';
+        el.innerHTML = `
+      <div class="plan-step-num">${i + 1}</div>
+      <div class="plan-step-body">
+        <div class="plan-step-title">${step.title}</div>
+        <div class="plan-step-meta"><span class="agent-chip agent-${step.agent}"><span class="ad"></span>${agentName(step.agent)}</span><span>${step.meta}</span></div>
+      </div>`;
+        planSteps.appendChild(el);
+      });
+
+      logEvent('investigation', `<b>Investigation started:</b> "${prompt}"`, 'Coordinator');
+      const thinking = addPraxisMsg(`<p style="color:var(--ink-mute);font-style:italic">Planning a ${scenario.plan.length}-step investigation across ${countSources(scenario.plan)} sources…</p>`);
+
+      for (let i = 0; i < scenario.plan.length; i++) {
+        const step = scenario.plan[i];
+        const el = planSteps.children[i];
+        el.classList.add('running');
+        await wait(step.dur);
+
+        if (step.fail) {
+          el.classList.remove('running'); el.classList.add('failed');
+          el.querySelector('.plan-step-num').textContent = '!';
+          const retryEl = document.createElement('div');
+          retryEl.className = 'retry-note';
+          retryEl.innerHTML = `<svg class="ic" viewBox="0 0 24 24" style="width:11px;height:11px"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg> Tool timeout · retrying via ${step.retry}`;
+          el.querySelector('.plan-step-body').appendChild(retryEl);
+          logEvent('investigation', `Step failed and recovered: <b>${step.title}</b>`, agentName(step.agent));
+          await wait(800);
+          el.classList.remove('failed'); el.classList.add('done');
+          el.querySelector('.plan-step-num').innerHTML = '✓';
+        } else {
+          el.classList.remove('running'); el.classList.add('done');
+          el.querySelector('.plan-step-num').innerHTML = '✓';
+        }
+      }
+
+      thinking.innerHTML = `<div class="who"><span class="mini-orb"></span>Praxis</div>${scenario.response}`;
+      scrollChatIntoView();
+      panelStat.innerHTML = '<span class="live-dot" style="background:var(--sage)"></span>Complete';
+      logEvent('investigation', `<b>Investigation complete:</b> "${prompt}" · ${scenario.plan.length} steps`, 'Coordinator');
+      busy = false;
+    }
+
+    function agentName(role) {
+      return { coord: 'Coordinator', analyst: 'Analyst', comm: 'Communicator', invest: 'Investigator', sentinel: 'Sentinel' }[role] || role;
+    }
+    function countSources(plan) {
+      const set = new Set();
+      plan.forEach(s => { (s.meta.match(/Stripe|QuickBooks|HubSpot|Gmail|Slack|Drive|Gong|support/gi) || []).forEach(t => set.add(t.toLowerCase())); });
+      return Math.max(set.size, 3);
+    }
+    function wait(ms) { return new Promise(r => setTimeout(r, ms)); }
+    window.approveAction = function (msg) { showToast(msg || 'Approved'); logEvent('investigation', msg || 'Action approved', 'Jordan'); };
+
+    // ---------- INVESTOR ----------
+    document.getElementById('approveSend').addEventListener('click', () => {
+      showToast('Investor update sent · 3 recipients · BCC Praxis');
+      logEvent('investor', '<b>Friday Investor Update sent</b> · 3 recipients · BCC Praxis', 'Jordan + Communicator');
+    });
+    document.getElementById('editDraftBtn').addEventListener('click', () => showToast('Opening editor…'));
+
+    // ---------- ACTIVITY LOG ----------
+    const LOG_CATEGORIES = {
+      brief: { label: 'Brief' },
+      sync: { label: 'Sync' },
+      investor: { label: 'Investor' },
+      anomaly: { label: 'Anomaly' },
+      investigation: { label: 'Investigation' },
+      inbox: { label: 'Mail' },
+    };
+
+    const SEED_LOG = [
+      // Today's morning brief sequence
+      { t: '06:48:11', dt: 'today', cat: 'anomaly', msg: '<b>Stripe payment failure pattern</b> · 6 retries in 03:00 UTC window · escalated to Coordinator', src: 'Sentinel' },
+      { t: '06:55:00', dt: 'today', cat: 'brief', msg: 'Pulled <b>revenue, cash position, burn, pipeline, team activity</b> for daily brief', src: 'Analyst' },
+      { t: '06:58:30', dt: 'today', cat: 'brief', msg: 'Cross-referenced 4 data streams · prioritized 4 bullets · drafted in Jordan\'s voice', src: 'Coordinator + Communicator' },
+      { t: '07:01:42', dt: 'today', cat: 'anomaly', msg: '<b>3 enterprise accounts</b> usage down >40% — Anchor, Brightline, Coastal · escalated', src: 'Sentinel' },
+      { t: '07:02:00', dt: 'today', cat: 'brief', msg: '<b>Morning Brief delivered</b> to Jordan · 4 bullets · 1 decision needed', src: 'Coordinator' },
+      { t: '07:14:21', dt: 'today', cat: 'investigation', msg: 'Auto-opened: <b>"Why did Anchor / Brightline / Coastal usage drop?"</b> · planning 6 steps', src: 'Coordinator' },
+      { t: '07:18:55', dt: 'today', cat: 'investigation', msg: 'Investigator scanned <b>142 support tickets</b> · found 2 Helix mentions', src: 'Investigator' },
+      { t: '07:22:08', dt: 'today', cat: 'investigation', msg: 'Investigator scanned <b>18 Gong call transcripts</b> · found 1 Helix mention (Brightline COO)', src: 'Investigator' },
+      { t: '07:25:00', dt: 'today', cat: 'investigation', msg: 'Cross-source confirmation: <b>Helix beta</b> · drafted retention memo · awaiting approval', src: 'Coordinator + Communicator' },
+      // Monday leadership sync
+      { t: '09:00:00', dt: 'today', cat: 'sync', msg: '<b>Monday leadership sync —</b> pinged Sarah, Mike, Rachel, David, Marcus on Slack', src: 'Coordinator' },
+      { t: '09:34:00', dt: 'today', cat: 'sync', msg: 'Collected updates from <b>4 of 5</b> dept heads · synthesizing memo', src: 'Communicator' },
+      { t: '09:48:00', dt: 'today', cat: 'sync', msg: 'Weekly exec memo drafted · <b>2 conflicts flagged</b> (Eng vs Sales priority)', src: 'Communicator' },
+      { t: '11:14:00', dt: 'today', cat: 'investigation', msg: 'Investigation report sent to Jordan · root cause: Helix beta · 3 actions queued', src: 'Coordinator' },
+      // Friday investor cadence (historical)
+      { t: '14:00:00', dt: 'Fri Dec 5', cat: 'investor', msg: 'Pulled metrics for Friday investor update · Stripe + QuickBooks + HubSpot', src: 'Analyst' },
+      { t: '14:22:00', dt: 'Fri Dec 5', cat: 'investor', msg: 'Pulled <b>3 customer quotes</b> from support tickets + Gong calls', src: 'Investigator' },
+      { t: '14:48:00', dt: 'Fri Dec 5', cat: 'investor', msg: 'Investor update drafted in Jordan\'s voice · 94% voice match · queued for review', src: 'Communicator' },
+      // Continuous anomaly watch (overnight)
+      { t: '02:00:00', dt: 'today', cat: 'anomaly', msg: 'QuickBooks reconciliation complete · <b>no discrepancies</b>', src: 'Sentinel' },
+      { t: '00:15:00', dt: 'today', cat: 'anomaly', msg: '<b>Slack:</b> No silence anomalies overnight · monitoring 11 channels', src: 'Sentinel' },
+    ];
+
+    let logEntries = [];
+    let logFilter = 'all';
+    const logStream = document.getElementById('logStream');
+
+    function logEvent(cat, msg, src) {
+      const now = new Date();
+      const h = now.getHours().toString().padStart(2, '0');
+      const m = now.getMinutes().toString().padStart(2, '0');
+      const s = now.getSeconds().toString().padStart(2, '0');
+      const entry = { t: `${h}:${m}:${s}`, dt: 'just now', cat, msg, src, _new: true };
+      logEntries.unshift(entry);
+      if (logEntries.length > 200) logEntries.pop();
+      renderLog();
+      document.getElementById('logCount').textContent = Math.min(logEntries.length, 99);
+      document.getElementById('logTotalCount').textContent = logEntries.length;
+    }
+
+    function renderLog() {
+      const visible = logEntries.filter(e => logFilter === 'all' || e.cat === logFilter);
+      logStream.innerHTML = visible.map(e => {
+        const cfg = LOG_CATEGORIES[e.cat] || { label: e.cat };
+        return `
+      <div class="log-row${e._new ? ' new' : ''}">
+        <div class="log-time">${e.t}<span class="date">${e.dt}</span></div>
+        <div><span class="tag tag-mute" style="background:transparent;border:1px solid var(--line);color:var(--ink-mute)">${cfg.label}</span></div>
+        <div class="log-msg">${e.msg} <span class="src">· ${e.src}</span></div>
+        <div class="log-detail-link" onclick="showToast('Opening log entry…')">View →</div>
+      </div>`;
+      }).join('') || `<div style="padding:60px 20px;text-align:center;color:var(--ink-soft);font-family:var(--mono);font-size:12px">No entries in this filter.</div>`;
+      logEntries.forEach(e => { e._new = false; });
+    }
+
+    document.querySelectorAll('[data-log-filter]').forEach(p => {
+      p.addEventListener('click', () => {
+        document.querySelectorAll('[data-log-filter]').forEach(x => x.classList.remove('active'));
+        p.classList.add('active');
+        logFilter = p.dataset.logFilter;
+        renderLog();
+      });
+    });
+
+    // seed log (most recent first)
+    logEntries = [...SEED_LOG].reverse();
+    document.getElementById('logCount').textContent = Math.min(logEntries.length, 99);
+    document.getElementById('logTotalCount').textContent = logEntries.length;
+    renderLog();
+
+    // ---------- BACKGROUND CONTINUOUS LOG TICKER ----------
+    const CONTINUOUS_EVENTS = [
+      { cat: 'anomaly', msg: '<b>Slack:</b> No silence anomalies · monitoring 11 channels', src: 'Sentinel' },
+      { cat: 'anomaly', msg: '<b>Product:</b> DAU 4,212 · within normal range', src: 'Sentinel' },
+      { cat: 'anomaly', msg: '<b>Stripe:</b> Hourly throughput · 2,341 charges · 99.6% success', src: 'Sentinel' },
+      { cat: 'inbox', msg: 'Scanned 4 inbound emails · 0 require Jordan\'s attention', src: 'Coordinator' },
+      { cat: 'anomaly', msg: '<b>HubSpot:</b> 23 leads added · 17 auto-routed · 2 flagged', src: 'Sentinel' },
+      { cat: 'inbox', msg: '<b>Gmail:</b> 3 customer messages auto-categorized · 1 escalated', src: 'Coordinator' },
+      { cat: 'anomaly', msg: '<b>Calendar:</b> 2 meeting conflicts detected · auto-resolved', src: 'Coordinator' },
+    ];
+    let ceIdx = 0;
+    function tickContinuousLog() {
+      const e = CONTINUOUS_EVENTS[ceIdx % CONTINUOUS_EVENTS.length];
+      ceIdx++;
+      logEvent(e.cat, e.msg, e.src);
+    }
+
+    // ---------- BRIEF SCHEDULE (user-settable wall-clock time) ----------
+    // Default: scheduled time stored as HH:MM (24h). Initially set to a few seconds in the future
+    // so the demo immediately shows a countdown ticking down. User can override via the Edit button.
+    let scheduledTime = null;   // Date object — when the next brief is due
+    let userPicked = false;     // whether the user has explicitly picked a time
+
+    function initialScheduledTime() {
+      // For the first demo load, schedule ~8s out so the countdown is visible.
+      const t = new Date();
+      t.setSeconds(t.getSeconds() + Math.max(2, REAL_TIMES.brief));
+      return t;
+    }
+
+    function setScheduledFromHHMM(hhmm) {
+      // hhmm = "HH:MM" 24h. Sets scheduledTime to the next occurrence of that wall-clock time.
+      const [h, m] = hhmm.split(':').map(Number);
+      const now = new Date();
+      const t = new Date(now);
+      t.setHours(h, m, 0, 0);
+      // If the time has already passed today, schedule for tomorrow.
+      if (t.getTime() <= now.getTime()) t.setDate(t.getDate() + 1);
+      scheduledTime = t;
+      userPicked = true;
+      updateScheduleLabels();
+    }
+
+    function formatHHMM12(d) {
+      let h = d.getHours();
+      const m = d.getMinutes().toString().padStart(2, '0');
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      h = ((h + 11) % 12) + 1;
+      return `${h}:${m} ${ampm}`;
+    }
+    function formatHHMM24(d) {
+      return `${d.getHours().toString().padStart(2, '0')}:${d.getMinutes().toString().padStart(2, '0')}`;
+    }
+
+    function updateScheduleLabels() {
+      if (!scheduledTime) return;
+      const label = formatHHMM12(scheduledTime);
+      const sidebar = document.getElementById('briefScheduleLabel');
+      const inbox = document.getElementById('inboxScheduleLabel');
+      if (sidebar) sidebar.textContent = label;
+      if (inbox) inbox.textContent = label;
+    }
+
+    // ---------- COUNTDOWN TICKER ----------
+    // Single source of truth: a 250ms interval that updates the sidebar countdown,
+    // derives remaining time from (scheduledTime - now) * SPEED (so demo speed still works),
+    // and fires deliverBrief() + thread arrivals when zero is reached.
+    let countdownInterval = null;
+    let arrivalScheduleStart = null;   // when the brief delivered, so we can space thread arrivals
+
+    function startCountdown() {
+      if (countdownInterval) clearInterval(countdownInterval);
+      const countEl = document.getElementById('briefTimerCount');
+      const subEl = document.getElementById('briefTimerSub');
+      const timerCard = document.getElementById('briefTimer');
+
+      function tick() {
+        if (!scheduledTime) return;
+        const now = new Date();
+        const realRemainingMs = scheduledTime.getTime() - now.getTime();
+        // Apply demo speed: compress remaining time
+        const effectiveRemainingMs = realRemainingMs * SPEED;
+
+        if (effectiveRemainingMs <= 0 && !briefArrived) {
+          countEl.textContent = 'Delivered';
+          countEl.classList.add('done');
+          subEl.textContent = `at ${formatHHMM12(new Date())}`;
+          timerCard.classList.add('delivered');
+          deliverBrief();
+          scheduleThreadArrivals();
+          return;
+        }
+
+        if (briefArrived) {
+          // Show time-since-delivery for ~10 ticks, then switch to next scheduled brief
+          const sinceMs = Date.now() - (arrivalScheduleStart || Date.now());
+          if (sinceMs > 8000) {
+            // roll to tomorrow same time
+            const next = new Date(scheduledTime);
+            next.setDate(next.getDate() + 1);
+            scheduledTime = next;
+            briefArrived = false;
+            timerCard.classList.remove('delivered');
+            countEl.classList.remove('done');
+            // reset inbox state? Don't — we want delivered briefs to stick on screen.
+            updateScheduleLabels();
+          }
+          return;
+        }
+
+        // still counting down
+        const totalSec = Math.max(0, Math.floor(effectiveRemainingMs / 1000));
+        countEl.textContent = formatCountdownLong(totalSec);
+        subEl.textContent = `until ${formatHHMM12(scheduledTime)}`;
+      }
+
+      tick();
+      countdownInterval = setInterval(tick, 250);
+    }
+
+    function formatCountdownLong(s) {
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const sec = s % 60;
+      if (h > 0) return `${h}:${m.toString().padStart(2, '0')}:${sec.toString().padStart(2, '0')}`;
+      return `${m}:${sec.toString().padStart(2, '0')}`;
+    }
+
+    // ---------- THREAD ARRIVALS + LOG TICKER (start after brief delivers) ----------
+    let bootTimers = [];
+    function clearBootTimers() {
+      bootTimers.forEach(item => {
+        if (item && item._interval) clearInterval(item._interval);
+        else clearTimeout(item);
+      });
+      bootTimers = [];
+    }
+
+    function scheduleThreadArrivals() {
+      // Brief just delivered — kick off the thread trickle and continuous log ticker
+      arrivalScheduleStart = Date.now();
+      const startMs = Math.max(400, REAL_TIMES.threadStart * SPEED * 1000);
+      const everyMs = Math.max(250, REAL_TIMES.threadEvery * SPEED * 1000);
+      THREADS.forEach((t, i) => {
+        bootTimers.push(setTimeout(() => arriveThread(t.id), startMs + i * everyMs));
+      });
+      const logEveryMs = Math.max(1800, REAL_TIMES.logEvery * 4 * 1000);  // continuous ticker uses real seconds
+      const logInt = setInterval(tickContinuousLog, logEveryMs);
+      bootTimers.push({ _interval: logInt });
+    }
+
+    function startBoot() {
+      clearBootTimers();
+      briefArrived = false;
+      arrivedThreads = [];
+      THREADS.forEach(t => { t._isNew = false; });
+      document.getElementById('briefCard').classList.add('hidden');
+      document.getElementById('inboxEmpty').style.display = '';
+      document.getElementById('inboxStatus').textContent = 'Waiting for morning brief…';
+      document.getElementById('briefTimer').classList.remove('delivered');
+      document.getElementById('briefTimerCount').classList.remove('done');
+      updateInboxCount();
+      renderThreads();
+
+      // (re)set schedule. If the user hasn't picked, use the default short-offset.
+      if (!userPicked) {
+        scheduledTime = initialScheduledTime();
+      } else {
+        // refresh to next occurrence of the user's time
+        setScheduledFromHHMM(formatHHMM24(scheduledTime));
+      }
+      updateScheduleLabels();
+      startCountdown();
+    }
+
+    // ---------- TIME PICKER MODAL ----------
+    function openTimePicker() {
+      const current = scheduledTime ? formatHHMM24(scheduledTime) : '07:00';
+      modal.innerHTML = `
+    <div class="modal-head">
+      <div class="modal-head-text">
+        <div class="modal-from-line">
+          <span class="thread-av av-praxis">Px</span>
+          <span><b>Brief schedule</b> · when should Praxis deliver your morning brief?</span>
+        </div>
+        <h2 class="modal-subject">Set delivery time</h2>
+      </div>
+      <button class="modal-close" id="modalClose"><svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="time-picker">
+      <div>
+        <label>Deliver at</label>
+        <input type="time" id="timePickerInput" value="${current}" />
+      </div>
+      <div class="time-picker-presets">
+        <button class="time-preset" data-tp="06:00">6:00 AM</button>
+        <button class="time-preset" data-tp="07:00">7:00 AM</button>
+        <button class="time-preset" data-tp="08:00">8:00 AM</button>
+        <button class="time-preset" data-tp="09:00">9:00 AM</button>
+        <button class="time-preset" data-tp="10:00">10:00 AM</button>
+      </div>
+      <div class="time-picker-hint">
+        Praxis will pull revenue, cash, burn, pipeline and team activity at this time every weekday, then deliver a 4-bullet brief.
+        <br/><br/>
+        <i>For the live demo, use the speed controls at the bottom-left to compress real time. "Fast ×20" makes a 9 AM brief arrive in ~3 minutes from now.</i>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <div class="modal-foot-actions">
+        <button class="btn btn-primary" id="saveTimeBtn"><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Save schedule</button>
+        <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      </div>
+    </div>`;
+      modalBackdrop.classList.add('show');
+      document.getElementById('modalClose').addEventListener('click', closeModal);
+
+      modal.querySelectorAll('.time-preset').forEach(b => {
+        b.addEventListener('click', () => {
+          document.getElementById('timePickerInput').value = b.dataset.tp;
+        });
+      });
+
+      document.getElementById('saveTimeBtn').addEventListener('click', () => {
+        const v = document.getElementById('timePickerInput').value;
+        if (!v) { showToast('Pick a time first'); return; }
+        setScheduledFromHHMM(v);
+        // Reset inbox state so the new countdown leads to a fresh brief delivery
+        clearBootTimers();
+        briefArrived = false;
+        arrivedThreads = [];
+        THREADS.forEach(t => { t._isNew = false; });
+        document.getElementById('briefCard').classList.add('hidden');
+        document.getElementById('inboxEmpty').style.display = '';
+        document.getElementById('briefTimer').classList.remove('delivered');
+        document.getElementById('briefTimerCount').classList.remove('done');
+        updateInboxCount();
+        renderThreads();
+        startCountdown();
+        showToast(`Brief scheduled for ${formatHHMM12(scheduledTime)}`);
+        logEvent('brief', `Schedule updated · next brief at <b>${formatHHMM12(scheduledTime)}</b>`, 'Jordan');
+        closeModal();
+      });
+    }
+
+    document.getElementById('briefTimerEdit').addEventListener('click', openTimePicker);
+    document.getElementById('briefTimer').addEventListener('click', e => {
+      // Click anywhere on the card (except inside Edit button) also opens the picker
+      if (e.target.closest('#briefTimerEdit')) return;
+      openTimePicker();
+    });
+
+    // ---------- DEMO PANEL ----------
+    const demoPanel = document.getElementById('demoPanel');
+    const demoToggle = document.getElementById('demoToggle');
+
+    document.querySelectorAll('.demo-btn[data-speed]').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.demo-btn[data-speed]').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        SPEED = parseFloat(b.dataset.speed);
+        startBoot();
+        showToast(`Demo speed: ${b.textContent}`);
+      });
+    });
+    document.getElementById('restartDemo').addEventListener('click', () => { startBoot(); showToast('Demo restarted'); });
+    document.getElementById('hideDemo').addEventListener('click', () => { demoPanel.classList.add('collapsed'); demoToggle.classList.add('show'); });
+    demoToggle.addEventListener('click', () => { demoPanel.classList.remove('collapsed'); demoToggle.classList.remove('show'); });
+
+    // ---------- INIT ----------
+    window.addEventListener('load', () => { startBoot(); });
+  </script>
+</body>
+
+</html>

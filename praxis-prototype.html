@@ -1,0 +1,2144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Praxis — The AI Chief of Staff</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400&family=JetBrains+Mono:wght@300;400;500;600&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    /* Editorial dark — newsroom terminal */
+    --ink: #0a0a0b;
+    --ink-2: #111114;
+    --ink-3: #1a1a1f;
+    --ink-4: #24242b;
+    --paper: #ededea;
+    --paper-2: #c7c5bd;
+    --paper-3: #8b8a84;
+    --rule: #2a2a32;
+    --rule-soft: #1f1f25;
+
+    /* Accents — sparing, intentional */
+    --gold: #d4a857;
+    --gold-soft: #a18342;
+    --crimson: #c44a4a;
+    --emerald: #6ba368;
+    --azure: #6e9cc4;
+    --plum: #9a6ba3;
+    --rust: #c97a4a;
+
+    --font-display: 'Fraunces', 'Times New Roman', serif;
+    --font-body: 'Inter Tight', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  body {
+    background:
+      radial-gradient(ellipse 1200px 600px at 80% -10%, rgba(212, 168, 87, 0.06), transparent 60%),
+      radial-gradient(ellipse 900px 500px at -10% 110%, rgba(110, 156, 196, 0.05), transparent 60%),
+      var(--ink);
+    min-height: 100vh;
+    background-attachment: fixed;
+  }
+
+  /* Subtle film grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.025 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.7;
+    mix-blend-mode: overlay;
+  }
+
+  /* ============ MASTHEAD ============ */
+  .masthead {
+    border-bottom: 1px solid var(--rule);
+    background: linear-gradient(180deg, rgba(10,10,11,0.95), rgba(10,10,11,0.7));
+    backdrop-filter: blur(20px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .masthead-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 40px;
+    border-bottom: 1px solid var(--rule-soft);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--paper-3);
+  }
+
+  .masthead-top .left { display: flex; gap: 28px; align-items: center; }
+  .masthead-top .live {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--gold);
+  }
+  .live-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 12px var(--gold);
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.85); }
+  }
+
+  .masthead-main {
+    padding: 36px 40px 28px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: end;
+    gap: 40px;
+  }
+
+  .masthead-left, .masthead-right {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--paper-3);
+    line-height: 1.7;
+  }
+  .masthead-right { text-align: right; }
+  .masthead-left .label, .masthead-right .label { color: var(--gold-soft); }
+
+  .wordmark {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 88px;
+    letter-spacing: -0.04em;
+    line-height: 0.85;
+    text-align: center;
+    color: var(--paper);
+    font-variation-settings: "opsz" 144;
+  }
+  .wordmark .accent { font-style: italic; font-weight: 400; color: var(--gold); }
+
+  .tagline {
+    text-align: center;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 18px;
+    color: var(--paper-2);
+    margin-top: 18px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .nav {
+    display: flex;
+    justify-content: center;
+    gap: 36px;
+    padding: 14px 40px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .nav a {
+    color: var(--paper-3);
+    text-decoration: none;
+    cursor: pointer;
+    padding: 4px 0;
+    border-bottom: 1px solid transparent;
+    transition: all 0.2s;
+  }
+  .nav a:hover { color: var(--paper); border-bottom-color: var(--gold); }
+  .nav a.active { color: var(--paper); border-bottom-color: var(--gold); }
+
+  /* ============ LAYOUT ============ */
+  main {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 48px 40px 80px;
+  }
+
+  /* ============ SECTION 1 — HERO PITCH ============ */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 56px;
+    padding-bottom: 64px;
+    margin-bottom: 56px;
+    border-bottom: 1px solid var(--rule);
+    position: relative;
+  }
+
+  .hero-lead {
+    position: relative;
+  }
+
+  .dateline {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 72px;
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    color: var(--paper);
+    margin-bottom: 32px;
+    font-variation-settings: "opsz" 144;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--gold);
+  }
+
+  .hero-lede {
+    font-family: var(--font-display);
+    font-size: 22px;
+    line-height: 1.45;
+    color: var(--paper-2);
+    font-weight: 300;
+    max-width: 56ch;
+    margin-bottom: 32px;
+  }
+  .hero-lede .pull { color: var(--paper); font-style: italic; }
+
+  .byline {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--paper-3);
+    margin-bottom: 40px;
+  }
+  .byline span { color: var(--paper-2); }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+  }
+  .stat-item .num {
+    font-family: var(--font-display);
+    font-size: 44px;
+    font-weight: 500;
+    color: var(--gold);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .stat-item .num .small { font-size: 22px; color: var(--paper-2); margin-left: 2px; }
+  .stat-item .lbl {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--paper-3);
+    margin-top: 10px;
+    line-height: 1.4;
+  }
+
+  /* ============ PHONE MOCKUP ============ */
+  .hero-phone {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+
+  .phone-label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--paper-3);
+    line-height: 1.6;
+  }
+  .phone-label .arrow { color: var(--gold); margin-top: 6px; display: block; }
+
+  .phone {
+    width: 320px;
+    height: 640px;
+    background: var(--ink-2);
+    border-radius: 42px;
+    border: 1px solid var(--rule);
+    padding: 18px;
+    box-shadow:
+      0 50px 100px -20px rgba(0,0,0,0.6),
+      0 0 0 8px rgba(255,255,255,0.02),
+      inset 0 1px 0 rgba(255,255,255,0.05);
+    position: relative;
+    overflow: hidden;
+  }
+  .phone::before {
+    content: '';
+    position: absolute;
+    top: 18px; left: 50%;
+    transform: translateX(-50%);
+    width: 90px; height: 22px;
+    background: var(--ink);
+    border-radius: 12px;
+    z-index: 2;
+  }
+
+  .phone-screen {
+    width: 100%; height: 100%;
+    background: linear-gradient(180deg, #15151a, #0e0e12);
+    border-radius: 28px;
+    padding: 42px 20px 20px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .phone-time {
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--paper-3);
+    margin-bottom: 16px;
+    letter-spacing: 0.05em;
+  }
+
+  .notif {
+    background: var(--ink-3);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 8px;
+    animation: notif-in 0.6s ease-out backwards;
+  }
+  .notif:nth-child(3) { animation-delay: 0.2s; }
+  .notif:nth-child(4) { animation-delay: 0.4s; }
+  @keyframes notif-in {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .notif-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .notif-app {
+    display: flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--paper-3);
+  }
+  .notif-icon {
+    width: 14px; height: 14px;
+    background: var(--gold);
+    border-radius: 3px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 700;
+    font-size: 10px;
+  }
+  .notif-time { font-family: var(--font-mono); font-size: 9px; color: var(--paper-3); }
+  .notif-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--paper);
+    margin-bottom: 3px;
+  }
+  .notif-body {
+    font-size: 11px;
+    color: var(--paper-2);
+    line-height: 1.45;
+  }
+
+  .brief-card {
+    background: linear-gradient(180deg, var(--ink-3), var(--ink-2));
+    border: 1px solid var(--gold-soft);
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 14px;
+  }
+  .brief-card .head {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .brief-line {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+  .brief-line .dot {
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--paper-3);
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+  .brief-line.crit .dot { background: var(--crimson); }
+  .brief-line.win .dot { background: var(--emerald); }
+  .brief-line.dec .dot { background: var(--gold); }
+  .brief-line strong { color: var(--paper); }
+  .brief-line .meta { color: var(--paper-3); font-size: 10px; }
+
+  /* ============ SECTION HEADERS ============ */
+  .section-head {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 24px;
+    align-items: end;
+    margin-bottom: 36px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--paper);
+  }
+  .section-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 42px;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    color: var(--paper);
+  }
+  .section-title em { font-style: italic; font-weight: 400; color: var(--gold); }
+  .section-meta {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--paper-3);
+    text-align: right;
+  }
+
+  section.feature { margin-bottom: 80px; }
+
+  /* ============ SECTION 2 — DASHBOARD MOCKUP ============ */
+  .dashboard-wrap {
+    background: var(--ink-2);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px -20px rgba(0,0,0,0.5);
+  }
+
+  .browser-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    background: var(--ink-3);
+    border-bottom: 1px solid var(--rule);
+  }
+  .traffic { display: flex; gap: 6px; }
+  .traffic span {
+    width: 11px; height: 11px; border-radius: 50%;
+    background: var(--ink-4);
+  }
+  .traffic span:nth-child(1) { background: #c44a4a; }
+  .traffic span:nth-child(2) { background: #d4a857; }
+  .traffic span:nth-child(3) { background: #6ba368; }
+  .url-bar {
+    flex: 1;
+    background: var(--ink-2);
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--paper-3);
+  }
+  .url-bar .lock { color: var(--emerald); margin-right: 6px; }
+  .url-bar .path { color: var(--paper-2); }
+
+  .dash-layout {
+    display: grid;
+    grid-template-columns: 240px 1fr 320px;
+    min-height: 720px;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    background: var(--ink-2);
+    border-right: 1px solid var(--rule);
+    padding: 24px 0;
+  }
+  .sidebar-brand {
+    padding: 0 24px 24px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 24px;
+  }
+  .sidebar-brand .name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 24px;
+    letter-spacing: -0.02em;
+  }
+  .sidebar-brand .name em { font-style: italic; color: var(--gold); }
+  .sidebar-brand .sub {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--paper-3);
+    margin-top: 4px;
+  }
+
+  .sidebar-section {
+    padding: 0 16px;
+    margin-bottom: 24px;
+  }
+  .sidebar-label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--paper-3);
+    padding: 0 8px;
+    margin-bottom: 8px;
+  }
+  .sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    font-size: 13px;
+    color: var(--paper-2);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+    position: relative;
+  }
+  .sidebar-item:hover { background: var(--ink-3); color: var(--paper); }
+  .sidebar-item.active {
+    background: var(--ink-3);
+    color: var(--paper);
+  }
+  .sidebar-item.active::before {
+    content: '';
+    position: absolute;
+    left: -16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2px; height: 16px;
+    background: var(--gold);
+  }
+  .sidebar-item .ico {
+    width: 14px; height: 14px;
+    opacity: 0.6;
+    display: inline-block;
+  }
+  .sidebar-item .badge {
+    margin-left: auto;
+    background: var(--gold);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 10px;
+  }
+
+  /* Main content area */
+  .dash-main {
+    padding: 28px 32px;
+    overflow: hidden;
+  }
+  .dash-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .dash-title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 32px;
+    letter-spacing: -0.02em;
+    color: var(--paper);
+    line-height: 1;
+  }
+  .dash-title em { font-style: italic; color: var(--gold); font-weight: 400; }
+  .dash-date {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--paper-3);
+    margin-top: 6px;
+  }
+  .dash-actions { display: flex; gap: 10px; align-items: center; }
+  .pill {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 6px 12px;
+    border: 1px solid var(--rule);
+    border-radius: 100px;
+    color: var(--paper-2);
+    cursor: pointer;
+  }
+  .pill.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--ink);
+  }
+  .pill .dot {
+    display: inline-block;
+    width: 6px; height: 6px;
+    background: var(--emerald);
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+
+  /* KPI cards */
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .kpi {
+    background: var(--ink-3);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 16px 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .kpi .label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--paper-3);
+  }
+  .kpi .value {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 32px;
+    line-height: 1;
+    color: var(--paper);
+    margin-top: 8px;
+    letter-spacing: -0.02em;
+  }
+  .kpi .value .currency { color: var(--paper-3); font-size: 18px; margin-right: 2px; }
+  .kpi .delta {
+    margin-top: 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+  .kpi .delta.up { color: var(--emerald); }
+  .kpi .delta.dn { color: var(--crimson); }
+  .kpi .delta .arr { margin-right: 4px; }
+
+  .kpi-spark {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 80px; height: 32px;
+    opacity: 0.5;
+  }
+
+  /* Brief panel */
+  .brief-panel {
+    background: linear-gradient(180deg, rgba(212, 168, 87, 0.04), transparent);
+    border: 1px solid var(--gold-soft);
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .brief-panel::before {
+    content: 'MORNING BRIEF';
+    position: absolute;
+    top: -8px; left: 20px;
+    background: var(--ink-2);
+    padding: 0 10px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+  }
+  .brief-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .brief-head .greeting {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 22px;
+    color: var(--paper);
+  }
+  .brief-head .delivered {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--paper-3);
+  }
+
+  .brief-bullets { display: flex; flex-direction: column; gap: 14px; }
+  .brief-bullet {
+    display: grid;
+    grid-template-columns: 24px 1fr auto;
+    gap: 14px;
+    align-items: start;
+  }
+  .brief-bullet .tag {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 3px 6px;
+    border-radius: 3px;
+    text-align: center;
+    line-height: 1.2;
+    height: fit-content;
+    margin-top: 2px;
+  }
+  .brief-bullet .tag.win { background: rgba(107,163,104,0.15); color: var(--emerald); }
+  .brief-bullet .tag.crit { background: rgba(196,74,74,0.15); color: var(--crimson); }
+  .brief-bullet .tag.dec { background: rgba(212,168,87,0.15); color: var(--gold); }
+  .brief-bullet .body {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--paper-2);
+  }
+  .brief-bullet .body strong { color: var(--paper); font-weight: 600; }
+  .brief-bullet .body .lede {
+    font-family: var(--font-display);
+    font-size: 15px;
+    color: var(--paper);
+    font-weight: 500;
+    display: block;
+    margin-bottom: 2px;
+    letter-spacing: -0.005em;
+  }
+  .brief-bullet .action {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--paper-3);
+    text-align: right;
+    line-height: 1.4;
+    white-space: nowrap;
+    margin-top: 4px;
+  }
+  .brief-bullet .action.cta { color: var(--gold); cursor: pointer; }
+
+  /* Investigation */
+  .invest {
+    background: var(--ink-3);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 20px;
+  }
+  .invest-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .invest-head h3 {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 18px;
+    color: var(--paper);
+  }
+  .invest-head h3 strong { font-style: normal; font-weight: 500; }
+  .invest-status {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--emerald);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .invest-status::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--emerald);
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+  }
+
+  .invest-prompt {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-style: italic;
+    color: var(--paper);
+    padding: 12px 16px;
+    background: var(--ink-2);
+    border-left: 2px solid var(--gold);
+    border-radius: 0 4px 4px 0;
+    margin-bottom: 16px;
+  }
+  .invest-prompt::before { content: '"'; color: var(--gold); margin-right: 4px; }
+  .invest-prompt::after { content: '"'; color: var(--gold); margin-left: 2px; }
+
+  .invest-conclusion {
+    margin-top: 14px;
+    padding: 14px 16px;
+    background: rgba(107,163,104,0.06);
+    border-left: 2px solid var(--emerald);
+    border-radius: 0 4px 4px 0;
+  }
+  .invest-conclusion .label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--emerald);
+    margin-bottom: 6px;
+  }
+  .invest-conclusion .text {
+    font-family: var(--font-display);
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--paper);
+  }
+  .invest-conclusion .text strong { color: var(--paper); font-weight: 600; }
+
+  /* Right column — reasoning trace */
+  .trace {
+    background: var(--ink-2);
+    border-left: 1px solid var(--rule);
+    padding: 28px 24px;
+    overflow: hidden;
+  }
+  .trace-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .trace-head h4 {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 17px;
+    color: var(--paper);
+  }
+  .trace-head h4 strong { font-style: normal; font-weight: 600; }
+  .trace-live {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .trace-live::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--gold);
+    animation: pulse 1s infinite;
+  }
+
+  .trace-step {
+    position: relative;
+    padding-left: 22px;
+    padding-bottom: 18px;
+    border-left: 1px solid var(--rule);
+    margin-left: 5px;
+  }
+  .trace-step:last-child { border-left: 1px solid transparent; }
+  .trace-step::before {
+    content: '';
+    position: absolute;
+    left: -5px; top: 4px;
+    width: 9px; height: 9px;
+    background: var(--ink-3);
+    border: 1.5px solid var(--paper-3);
+    border-radius: 50%;
+  }
+  .trace-step.done::before {
+    background: var(--emerald);
+    border-color: var(--emerald);
+    box-shadow: 0 0 0 3px rgba(107,163,104,0.15);
+  }
+  .trace-step.active::before {
+    background: var(--gold);
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(212,168,87,0.2);
+    animation: pulse 1.2s infinite;
+  }
+  .trace-step.fail::before {
+    background: var(--crimson);
+    border-color: var(--crimson);
+  }
+
+  .trace-step .agent {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .trace-step .agent .name { color: var(--paper-3); }
+  .trace-step .agent .name .model { color: var(--gold-soft); }
+  .trace-step .agent .ts { color: var(--paper-3); font-size: 9px; }
+  .trace-step .what {
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--paper-2);
+  }
+  .trace-step .what strong { color: var(--paper); }
+  .trace-step .tool {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--azure);
+    background: rgba(110,156,196,0.08);
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-left: 2px;
+  }
+  .trace-step .recover {
+    margin-top: 6px;
+    padding: 6px 10px;
+    background: rgba(196,74,74,0.08);
+    border-left: 2px solid var(--crimson);
+    font-size: 11px;
+    color: var(--paper-2);
+    font-style: italic;
+    border-radius: 0 3px 3px 0;
+  }
+
+  /* ============ SECTION 3 — THE FIVE AGENTS ============ */
+  .agents-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+  .agent-card {
+    background: var(--ink-2);
+    padding: 32px 24px;
+    position: relative;
+    min-height: 380px;
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .agent-card:hover { background: var(--ink-3); }
+
+  .agent-num {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 48px;
+    color: var(--paper-3);
+    opacity: 0.4;
+    line-height: 1;
+    position: absolute;
+    top: 20px;
+    right: 24px;
+  }
+  .agent-role {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .agent-card.coord .agent-role { color: var(--gold); }
+  .agent-card.analyst .agent-role { color: var(--azure); }
+  .agent-card.comm .agent-role { color: var(--plum); }
+  .agent-card.invest .agent-role { color: var(--rust); }
+  .agent-card.sent .agent-role { color: var(--emerald); }
+
+  .agent-name {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 36px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--paper);
+    margin-bottom: 18px;
+  }
+  .agent-name em { font-style: italic; font-weight: 400; }
+
+  .agent-desc {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--paper-2);
+    margin-bottom: 24px;
+  }
+
+  .agent-model {
+    border-top: 1px solid var(--rule);
+    padding-top: 14px;
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    right: 24px;
+  }
+  .agent-model .lbl {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--paper-3);
+    margin-bottom: 4px;
+  }
+  .agent-model .name {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--paper);
+    font-weight: 500;
+  }
+  .agent-model .host {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--gold-soft);
+    margin-top: 2px;
+  }
+
+  /* ============ SECTION 4 — ARCHITECTURE ============ */
+  .arch-wrap {
+    background: var(--ink-2);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .arch-wrap::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(212,168,87,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212,168,87,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+  .arch-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 1080px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ============ SECTION 5 — VULTR STACK ============ */
+  .vultr-wrap {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .vultr-narrative h3 {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 28px;
+    line-height: 1.2;
+    color: var(--paper);
+    margin-bottom: 20px;
+  }
+  .vultr-narrative h3 strong { font-style: normal; font-weight: 600; color: var(--gold); }
+  .vultr-narrative p {
+    font-family: var(--font-display);
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--paper-2);
+    font-weight: 300;
+    margin-bottom: 16px;
+  }
+  .vultr-narrative .drop {
+    margin-top: 24px;
+    padding: 16px 20px;
+    background: var(--ink-3);
+    border-left: 2px solid var(--gold);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 16px;
+    color: var(--paper);
+    line-height: 1.55;
+  }
+
+  .vultr-stack {
+    background: var(--ink-2);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 24px;
+  }
+  .vultr-stack-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .vultr-stack-head h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 18px;
+    color: var(--paper);
+  }
+  .region {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .region::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--gold);
+  }
+
+  .vultr-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule-soft);
+    align-items: center;
+  }
+  .vultr-row:last-child { border-bottom: none; }
+  .vultr-row .service {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--paper);
+    font-weight: 500;
+  }
+  .vultr-row .service .desc {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 11px;
+    color: var(--paper-3);
+    margin-top: 2px;
+    font-weight: 400;
+  }
+  .vultr-row .metric {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--paper-2);
+    text-align: right;
+  }
+  .vultr-row .status {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--emerald);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .vultr-row .status::before {
+    content: '';
+    width: 5px; height: 5px;
+    background: var(--emerald);
+    border-radius: 50%;
+  }
+
+  /* ============ SECTION 6 — MARKET ============ */
+  .market-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+  }
+  .market-card {
+    background: var(--ink-2);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 28px;
+    position: relative;
+  }
+  .market-card .qmark {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 80px;
+    color: var(--gold);
+    opacity: 0.25;
+    position: absolute;
+    top: 8px;
+    right: 20px;
+    line-height: 1;
+  }
+  .market-card h4 {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 20px;
+    color: var(--paper);
+    margin-bottom: 16px;
+    max-width: 70%;
+  }
+  .market-card .big {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 56px;
+    color: var(--gold);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 12px;
+  }
+  .market-card .big .unit {
+    font-size: 24px;
+    color: var(--paper-2);
+    margin-left: 2px;
+  }
+  .market-card .note {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--paper-3);
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+  }
+
+  /* ============ SECTION 7 — TIMELINE ============ */
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0;
+    position: relative;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 38px;
+    left: 7%;
+    right: 7%;
+    height: 1px;
+    background: var(--rule);
+  }
+  .day {
+    padding: 0 12px;
+    text-align: center;
+    position: relative;
+  }
+  .day-num {
+    width: 44px;
+    height: 44px;
+    margin: 0 auto 16px;
+    background: var(--ink-3);
+    border: 1px solid var(--rule);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 18px;
+    color: var(--paper);
+    position: relative;
+    z-index: 1;
+  }
+  .day.done .day-num { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+  .day.active .day-num {
+    background: var(--ink-2);
+    border-color: var(--gold);
+    color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(212,168,87,0.2);
+  }
+  .day-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--paper-3);
+    margin-bottom: 8px;
+  }
+  .day-title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--paper);
+    margin-bottom: 6px;
+    line-height: 1.2;
+  }
+  .day-desc {
+    font-size: 11px;
+    color: var(--paper-3);
+    line-height: 1.45;
+  }
+
+  /* ============ FOOTER ============ */
+  footer {
+    border-top: 1px solid var(--rule);
+    margin-top: 80px;
+    padding: 48px 40px;
+    text-align: center;
+  }
+  .colophon {
+    max-width: 720px;
+    margin: 0 auto;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 16px;
+    color: var(--paper-2);
+    line-height: 1.55;
+    margin-bottom: 24px;
+  }
+  .colophon .accent { color: var(--gold); }
+  .footer-meta {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--paper-3);
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+  }
+  .footer-meta .gold { color: var(--gold); }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 1100px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-phone { margin-top: 32px; }
+    .dash-layout { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .trace { border-left: none; border-top: 1px solid var(--rule); }
+    .agents-grid { grid-template-columns: repeat(2, 1fr); }
+    .market-wrap { grid-template-columns: 1fr; }
+    .timeline { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .timeline::before { display: none; }
+    .vultr-wrap { grid-template-columns: 1fr; }
+    .wordmark { font-size: 56px; }
+    .hero h1 { font-size: 48px; }
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 640px) {
+    .masthead-main { grid-template-columns: 1fr; gap: 16px; }
+    .masthead-left, .masthead-right { text-align: center; }
+    .wordmark { font-size: 42px; }
+    main { padding: 32px 20px; }
+    .agents-grid { grid-template-columns: 1fr; }
+    .section-title { font-size: 28px; }
+    .stat-row { grid-template-columns: 1fr; gap: 16px; }
+    .kpis { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= MASTHEAD ================= -->
+<header class="masthead">
+  <div class="masthead-top">
+    <div class="left">
+      <span>Vol. I · No. 001</span>
+      <span class="live"><span class="live-dot"></span> System Active</span>
+    </div>
+    <div class="right">
+      Milan AI Week · Hackathon Submission · May 2026
+    </div>
+  </div>
+
+  <div class="masthead-main">
+    <div class="masthead-left">
+      <div><span class="label">Built for</span></div>
+      <div>The 5 Million<br/>SMB Founders<br/>Drowning In Ops</div>
+    </div>
+    <div>
+      <div class="wordmark">Prax<span class="accent">i</span>s</div>
+    </div>
+    <div class="masthead-right">
+      <div><span class="label">Replaces</span></div>
+      <div>Chief of Staff<br/>BizOps Analyst<br/>Executive Assistant</div>
+    </div>
+  </div>
+  <div class="tagline">— The autonomous Chief of Staff that runs your company while you sleep —</div>
+
+  <nav class="nav">
+    <a class="active">Overview</a>
+    <a>Dashboard</a>
+    <a>Agents</a>
+    <a>Architecture</a>
+    <a>Infrastructure</a>
+    <a>Market</a>
+    <a>Roadmap</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-lead">
+    <div class="dateline">
+      <span>Cover Story · Issue 001</span>
+      <span>The Autonomy Issue</span>
+    </div>
+
+    <h1>An agent with an <em>inbox.</em><br/>An agent with a <em>calendar.</em><br/>An agent with a <em>job.</em></h1>
+
+    <p class="hero-lede">
+      Big companies have armies of Chiefs of Staff, BizOps analysts, and EAs running their operating cadence.
+      <span class="pull">The 5M+ founders running $5M–$50M businesses don't.</span>
+      Praxis is the staff they could never afford — always on, in their inbox, on their calendar, with its own opinions about the business.
+    </p>
+
+    <div class="byline">
+      Built by <span>The Praxis Team</span> · Powered by <span>Vultr</span>, <span>Featherless AI</span>, <span>Google Gemini</span> · Onsite at <span>Fiera Milano</span>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-item">
+        <div class="num">$<span>450</span><span class="small">K</span></div>
+        <div class="lbl">Annual cost of the<br/>roles Praxis replaces</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">5<span class="small">M+</span></div>
+        <div class="lbl">SMBs in target market,<br/>US alone</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">$<span>499</span><span class="small">/mo</span></div>
+        <div class="lbl">Praxis pricing<br/>(50× cheaper)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-phone">
+    <div class="phone-label">
+      The CEO's morning, 7:02 AM<br/>
+      <span class="arrow">↓</span>
+    </div>
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="phone-time">Tuesday, May 19 · 7:02 AM</div>
+
+        <div class="notif">
+          <div class="notif-head">
+            <div class="notif-app">
+              <span class="notif-icon">P</span>
+              Praxis · Morning Brief
+            </div>
+            <div class="notif-time">7:02 AM</div>
+          </div>
+          <div class="notif-title">Good morning, Maya.</div>
+          <div class="notif-body">Three things. One win, one risk, one decision needed by EOD.</div>
+        </div>
+
+        <div class="brief-card">
+          <div class="head">Briefing · May 19</div>
+          <div class="brief-line win">
+            <span class="dot"></span>
+            <div><strong>Revenue +12% WoW.</strong> Driven by 4 new enterprise activations. <span class="meta">Q2 pacing 8% ahead of plan.</span></div>
+          </div>
+          <div class="brief-line crit">
+            <span class="dot"></span>
+            <div><strong>3 enterprise customers</strong> usage ↓40%. <span class="meta">I'm investigating. Report by noon.</span></div>
+          </div>
+          <div class="brief-line dec">
+            <span class="dot"></span>
+            <div><strong>Sarah requested $40K tooling budget.</strong> <span class="meta">Your call needed by 6 PM.</span></div>
+          </div>
+        </div>
+
+        <div class="notif" style="margin-top: 12px;">
+          <div class="notif-head">
+            <div class="notif-app">
+              <span class="notif-icon">P</span>
+              Praxis · Calendar
+            </div>
+            <div class="notif-time">7:02 AM</div>
+          </div>
+          <div class="notif-body" style="color: var(--paper-2);">I cleared 90 minutes Thursday for board prep. Investor update draft will be in your inbox Friday 9 AM.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= THE DASHBOARD ================= -->
+<section class="feature">
+  <div class="section-head">
+    <div class="section-num">§ 02</div>
+    <div class="section-title">The CEO's <em>Operating Room</em></div>
+    <div class="section-meta">Live product mockup<br/>app.praxis.ai</div>
+  </div>
+
+  <div class="dashboard-wrap">
+    <div class="browser-bar">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url-bar"><span class="lock">⏷</span> app.praxis.ai<span class="path">/cockpit</span></div>
+    </div>
+
+    <div class="dash-layout">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="name">Prax<em>i</em>s</div>
+          <div class="sub">Acme SaaS Inc.</div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-label">Cockpit</div>
+          <div class="sidebar-item active">
+            <span class="ico">◆</span> Today's Brief
+          </div>
+          <div class="sidebar-item">
+            <span class="ico">⏱</span> Investigations <span class="badge">3</span>
+          </div>
+          <div class="sidebar-item">
+            <span class="ico">✉</span> Praxis Inbox <span class="badge">7</span>
+          </div>
+          <div class="sidebar-item">
+            <span class="ico">▣</span> Calendar
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-label">Operating Cadence</div>
+          <div class="sidebar-item"><span class="ico">○</span> Daily Brief</div>
+          <div class="sidebar-item"><span class="ico">○</span> Weekly Exec Memo</div>
+          <div class="sidebar-item"><span class="ico">○</span> Investor Update</div>
+          <div class="sidebar-item"><span class="ico">○</span> Anomaly Watch</div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="sidebar-label">Connected</div>
+          <div class="sidebar-item"><span class="ico">▸</span> Stripe</div>
+          <div class="sidebar-item"><span class="ico">▸</span> QuickBooks</div>
+          <div class="sidebar-item"><span class="ico">▸</span> Slack</div>
+          <div class="sidebar-item"><span class="ico">▸</span> HubSpot</div>
+          <div class="sidebar-item"><span class="ico">▸</span> Gmail</div>
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <div class="dash-main">
+        <div class="dash-header">
+          <div>
+            <div class="dash-title">Good morning, <em>Maya.</em></div>
+            <div class="dash-date">Tuesday · 19 May 2026 · Week 20 of FY26</div>
+          </div>
+          <div class="dash-actions">
+            <span class="pill active"><span class="dot"></span>Praxis is on duty</span>
+            <span class="pill">Ask Praxis</span>
+          </div>
+        </div>
+
+        <!-- KPIs -->
+        <div class="kpis">
+          <div class="kpi">
+            <div class="label">MRR</div>
+            <div class="value"><span class="currency">$</span>284,500</div>
+            <div class="delta up"><span class="arr">↑</span> 12.4% WoW</div>
+            <svg class="kpi-spark" viewBox="0 0 80 32" preserveAspectRatio="none">
+              <polyline points="0,24 10,22 20,25 30,20 40,18 50,15 60,12 70,8 80,5"
+                fill="none" stroke="var(--emerald)" stroke-width="1.5" />
+            </svg>
+          </div>
+          <div class="kpi">
+            <div class="label">Cash Runway</div>
+            <div class="value">18.4<span class="currency"> mo</span></div>
+            <div class="delta up"><span class="arr">↑</span> +1.2 mo</div>
+            <svg class="kpi-spark" viewBox="0 0 80 32" preserveAspectRatio="none">
+              <polyline points="0,18 10,17 20,16 30,15 40,14 50,12 60,10 70,9 80,7"
+                fill="none" stroke="var(--emerald)" stroke-width="1.5" />
+            </svg>
+          </div>
+          <div class="kpi">
+            <div class="label">Net Retention</div>
+            <div class="value">112%</div>
+            <div class="delta dn"><span class="arr">↓</span> 3.2 pts</div>
+            <svg class="kpi-spark" viewBox="0 0 80 32" preserveAspectRatio="none">
+              <polyline points="0,10 10,9 20,11 30,10 40,12 50,15 60,18 70,20 80,22"
+                fill="none" stroke="var(--crimson)" stroke-width="1.5" />
+            </svg>
+          </div>
+          <div class="kpi">
+            <div class="label">Pipeline Coverage</div>
+            <div class="value">3.8<span class="currency">×</span></div>
+            <div class="delta up"><span class="arr">↑</span> Healthy</div>
+            <svg class="kpi-spark" viewBox="0 0 80 32" preserveAspectRatio="none">
+              <polyline points="0,20 10,18 20,17 30,16 40,14 50,13 60,11 70,10 80,8"
+                fill="none" stroke="var(--gold)" stroke-width="1.5" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Morning Brief Panel -->
+        <div class="brief-panel">
+          <div class="brief-head">
+            <div class="greeting">Three things matter today.</div>
+            <div class="delivered">Delivered 7:02 AM · Read in 38s</div>
+          </div>
+
+          <div class="brief-bullets">
+            <div class="brief-bullet">
+              <div class="tag win">Win</div>
+              <div class="body">
+                <span class="lede">Revenue is up 12% week-over-week.</span>
+                Driven by 4 new enterprise activations — <strong>Northwind, Pied Piper, Hooli Cloud, and Vantage Robotics</strong>. Q2 pacing 8% ahead of plan. No action needed.
+              </div>
+              <div class="action">Acknowledge</div>
+            </div>
+
+            <div class="brief-bullet">
+              <div class="tag crit">Risk</div>
+              <div class="body">
+                <span class="lede">Three enterprise customers' usage dropped &gt;40%.</span>
+                <strong>Initech, Globex, and Soylent.</strong> I'm investigating across Stripe, support tickets, and the sales pipeline. Report back by noon.
+              </div>
+              <div class="action cta">View live →</div>
+            </div>
+
+            <div class="brief-bullet">
+              <div class="tag dec">Decide</div>
+              <div class="body">
+                <span class="lede">Sarah (Eng) requested a $40K tooling budget for Q3.</span>
+                Cash and runway support it. I've drafted approval and pushback responses. <strong>Your call by 6 PM.</strong>
+              </div>
+              <div class="action cta">Decide →</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Investigation -->
+        <div class="invest">
+          <div class="invest-head">
+            <h3>Investigation: <strong>"Why did those three customers drop?"</strong></h3>
+            <div class="invest-status">Running · 4 of 6 steps</div>
+          </div>
+
+          <div class="invest-prompt">Why did Initech, Globex, and Soylent's usage drop &gt;40% last week?</div>
+
+          <div class="invest-conclusion">
+            <div class="label">Preliminary Finding · 11:47 AM</div>
+            <div class="text">
+              All three signed up for <strong>CompetitorCo's beta</strong> last week. Found in 2 support tickets ("evaluating alternatives"), 1 sales call transcript (Globex mentioned by name), and a LinkedIn pattern (3 of their PMs followed CompetitorCo's CEO May 12–14). <strong>Recommended action:</strong> I've drafted personalized retention outreach and a 20% loyalty discount memo. Approve to send?
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reasoning Trace -->
+      <aside class="trace">
+        <div class="trace-head">
+          <h4>Reasoning <strong>Trace</strong></h4>
+          <div class="trace-live">Live</div>
+        </div>
+
+        <div class="trace-step done">
+          <div class="agent">
+            <span class="name">Coordinator <span class="model">· Gemini 2.5 Pro</span></span>
+            <span class="ts">11:43:08</span>
+          </div>
+          <div class="what">Decomposed query into <strong>6 parallel investigations</strong>. Dispatching specialists.</div>
+        </div>
+
+        <div class="trace-step done">
+          <div class="agent">
+            <span class="name">Analyst <span class="model">· Gemini 2.5 Pro</span></span>
+            <span class="ts">11:43:24</span>
+          </div>
+          <div class="what">Called <span class="tool">stripe.usage_metrics()</span> for last 14 days. Confirmed −41%, −38%, −44% drops.</div>
+        </div>
+
+        <div class="trace-step done">
+          <div class="agent">
+            <span class="name">Investigator <span class="model">· Gemini 2.5 Pro</span></span>
+            <span class="ts">11:44:01</span>
+          </div>
+          <div class="what">Called <span class="tool">support.search_tickets()</span> across 90 days. <strong>Match found</strong>: "evaluating alternatives" in 2 tickets.</div>
+        </div>
+
+        <div class="trace-step fail">
+          <div class="agent">
+            <span class="name">Investigator <span class="model">· Gemini 2.5 Pro</span></span>
+            <span class="ts">11:44:18</span>
+          </div>
+          <div class="what"><span class="tool">gong.fetch_transcripts()</span> returned 429 — rate limited.</div>
+          <div class="recover">Self-correcting: backing off 4s, retrying with reduced batch size.</div>
+        </div>
+
+        <div class="trace-step done">
+          <div class="agent">
+            <span class="name">Investigator <span class="model">· Gemini 2.5 Pro</span></span>
+            <span class="ts">11:44:31</span>
+          </div>
+          <div class="what">Retry succeeded. Scanned <strong>47 transcripts</strong>. Found CompetitorCo mention on May 14 call with Globex.</div>
+        </div>
+
+        <div class="trace-step active">
+          <div class="agent">
+            <span class="name">Communicator <span class="model">· Llama 3.3 70B · Featherless</span></span>
+            <span class="ts">11:47:02</span>
+          </div>
+          <div class="what">Drafting <strong>3 personalized retention emails</strong> in Maya's voice. Pulling from 12 prior emails for tone-matching.</div>
+        </div>
+
+        <div class="trace-step">
+          <div class="agent">
+            <span class="name">Sentinel <span class="model">· Llama 3.1 8B · Vultr GPU</span></span>
+            <span class="ts">queued</span>
+          </div>
+          <div class="what">Will monitor opens, clicks, and reply sentiment for 7 days. Escalates if no reply by Friday.</div>
+        </div>
+
+        <div class="trace-step">
+          <div class="agent">
+            <span class="name">Coordinator <span class="model">· Gemini 2.5 Pro</span></span>
+            <span class="ts">queued</span>
+          </div>
+          <div class="what">Will synthesize findings + drafts into a single CEO-ready memo. ETA 11:53 AM.</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AGENTS ================= -->
+<section class="feature">
+  <div class="section-head">
+    <div class="section-num">§ 03</div>
+    <div class="section-title">Five agents. <em>One mind.</em></div>
+    <div class="section-meta">Multi-model orchestration<br/>by role specialization</div>
+  </div>
+
+  <div class="agents-grid">
+    <div class="agent-card coord">
+      <div class="agent-num">i.</div>
+      <div class="agent-role">The Coordinator</div>
+      <div class="agent-name">Atlas<em>.</em></div>
+      <div class="agent-desc">The chief of staff. Decomposes CEO queries into plans, dispatches specialists, and synthesizes their findings into action. The only agent that talks directly to Maya.</div>
+      <div class="agent-model">
+        <div class="lbl">Model</div>
+        <div class="name">Gemini 2.5 Pro</div>
+        <div class="host">via Google AI Studio</div>
+      </div>
+    </div>
+
+    <div class="agent-card analyst">
+      <div class="agent-num">ii.</div>
+      <div class="agent-role">The Analyst</div>
+      <div class="agent-name">Lex<em>.</em></div>
+      <div class="agent-desc">The numbers brain. Runs SQL, computes finance metrics, generates charts, projects runway, and catches arithmetic mistakes the other agents miss.</div>
+      <div class="agent-model">
+        <div class="lbl">Model</div>
+        <div class="name">Gemini 2.5 Pro + code exec</div>
+        <div class="host">via Google AI Studio</div>
+      </div>
+    </div>
+
+    <div class="agent-card comm">
+      <div class="agent-num">iii.</div>
+      <div class="agent-role">The Communicator</div>
+      <div class="agent-name">Ada<em>.</em></div>
+      <div class="agent-desc">The voice of Maya. Drafts emails, Slack updates, investor letters, and customer messages — fine-tuned in-context on the CEO's own past writing for tone fidelity.</div>
+      <div class="agent-model">
+        <div class="lbl">Model</div>
+        <div class="name">Llama 3.3 70B</div>
+        <div class="host">via Featherless AI</div>
+      </div>
+    </div>
+
+    <div class="agent-card invest">
+      <div class="agent-num">iv.</div>
+      <div class="agent-role">The Investigator</div>
+      <div class="agent-name">Argus<em>.</em></div>
+      <div class="agent-desc">The detective. Reads Slack channels, support tickets, and call transcripts at scale to find the "why" behind any anomaly the other agents surface.</div>
+      <div class="agent-model">
+        <div class="lbl">Model</div>
+        <div class="name">Gemini 2.5 Pro · 1M ctx</div>
+        <div class="host">long-context specialist</div>
+      </div>
+    </div>
+
+    <div class="agent-card sent">
+      <div class="agent-num">v.</div>
+      <div class="agent-role">The Sentinel</div>
+      <div class="agent-name">Vigil<em>.</em></div>
+      <div class="agent-desc">The watchdog that never sleeps. Streams every data source 24/7, detects anomalies before the CEO would, and wakes the Coordinator only when something truly matters.</div>
+      <div class="agent-model">
+        <div class="lbl">Model</div>
+        <div class="name">Llama 3.1 8B</div>
+        <div class="host">self-hosted on Vultr GPU</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ARCHITECTURE ================= -->
+<section class="feature">
+  <div class="section-head">
+    <div class="section-num">§ 04</div>
+    <div class="section-title">The <em>architecture</em></div>
+    <div class="section-meta">Production-grade · Multi-tenant ready<br/>Built on Vultr Milan region</div>
+  </div>
+
+  <div class="arch-wrap">
+    <svg class="arch-svg" viewBox="0 0 1080 600" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="vultrBg" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#1a1a1f" stop-opacity="1"/>
+          <stop offset="100%" stop-color="#0e0e12" stop-opacity="1"/>
+        </linearGradient>
+        <linearGradient id="goldFade" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#d4a857" stop-opacity="0"/>
+          <stop offset="50%" stop-color="#d4a857" stop-opacity="0.8"/>
+          <stop offset="100%" stop-color="#d4a857" stop-opacity="0"/>
+        </linearGradient>
+        <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L9,3 z" fill="#d4a857" />
+        </marker>
+        <marker id="arrowSoft" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L9,3 z" fill="#8b8a84" />
+        </marker>
+      </defs>
+
+      <!-- Frontend (top) -->
+      <g>
+        <rect x="380" y="20" width="320" height="60" rx="6" fill="#1a1a1f" stroke="#2a2a32"/>
+        <text x="540" y="44" text-anchor="middle" fill="#ededea" font-family="Fraunces" font-size="16" font-style="italic" font-weight="500">Next.js Frontend</text>
+        <text x="540" y="62" text-anchor="middle" fill="#8b8a84" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5">VERCEL · CEO COCKPIT</text>
+      </g>
+
+      <!-- Arrow down -->
+      <line x1="540" y1="80" x2="540" y2="120" stroke="#8b8a84" stroke-width="1" stroke-dasharray="3,3" marker-end="url(#arrowSoft)"/>
+      <text x="555" y="105" fill="#8b8a84" font-family="JetBrains Mono" font-size="9">HTTPS / SSE</text>
+
+      <!-- Vultr Container -->
+      <rect x="40" y="130" width="1000" height="380" rx="10" fill="url(#vultrBg)" stroke="#d4a857" stroke-width="1"/>
+      <rect x="40" y="130" width="1000" height="32" rx="10" fill="#d4a857" fill-opacity="0.08"/>
+      <text x="60" y="151" fill="#d4a857" font-family="JetBrains Mono" font-size="11" letter-spacing="2" font-weight="600">VULTR · MILAN REGION · SYSTEM OF RECORD</text>
+      <circle cx="1010" cy="146" r="4" fill="#6ba368"/>
+      <text x="1000" y="151" text-anchor="end" fill="#8b8a84" font-family="JetBrains Mono" font-size="9">LIVE</text>
+
+      <!-- Coordinator Core -->
+      <rect x="380" y="190" width="320" height="70" rx="6" fill="#24242b" stroke="#d4a857" stroke-width="1.5"/>
+      <text x="540" y="216" text-anchor="middle" fill="#ededea" font-family="Fraunces" font-size="18" font-weight="600">Agent Orchestration Core</text>
+      <text x="540" y="236" text-anchor="middle" fill="#c7c5bd" font-family="Inter Tight" font-size="11">FastAPI + LangGraph · planner loop</text>
+      <text x="540" y="250" text-anchor="middle" fill="#8b8a84" font-family="JetBrains Mono" font-size="9" letter-spacing="1">VULTR CLOUD COMPUTE · 4 vCPU · 8 GB</text>
+
+      <!-- 4 Boxes underneath -->
+      <g>
+        <rect x="80" y="300" width="200" height="80" rx="6" fill="#1a1a1f" stroke="#2a2a32"/>
+        <text x="180" y="325" text-anchor="middle" fill="#ededea" font-family="Fraunces" font-size="14" font-weight="500">Postgres</text>
+        <text x="180" y="343" text-anchor="middle" fill="#c7c5bd" font-family="Inter Tight" font-size="10">Plans · Memory · Tool logs</text>
+        <text x="180" y="365" text-anchor="middle" fill="#d4a857" font-family="JetBrains Mono" font-size="9" letter-spacing="1.5">VULTR MANAGED DB</text>
+      </g>
+      <g>
+        <rect x="300" y="300" width="200" height="80" rx="6" fill="#1a1a1f" stroke="#2a2a32"/>
+        <text x="400" y="325" text-anchor="middle" fill="#ededea" font-family="Fraunces" font-size="14" font-weight="500">Redis</text>
+        <text x="400" y="343" text-anchor="middle" fill="#c7c5bd" font-family="Inter Tight" font-size="10">Job queue · Pub/sub · Stream</text>
+        <text x="400" y="365" text-anchor="middle" fill="#d4a857" font-family="JetBrains Mono" font-size="9" letter-spacing="1.5">VULTR MANAGED CACHE</text>
+      </g>
+      <g>
+        <rect x="520" y="300" width="200" height="80" rx="6" fill="#1a1a1f" stroke="#2a2a32"/>
+        <text x="620" y="325" text-anchor="middle" fill="#ededea" font-family="Fraunces" font-size="14" font-weight="500">Object Store</text>
+        <text x="620" y="343" text-anchor="middle" fill="#c7c5bd" font-family="Inter Tight" font-size="10">Briefs · Reports · Artifacts</text>
+        <text x="620" y="365" text-anchor="middle" fill="#d4a857" font-family="JetBrains Mono" font-size="9" letter-spacing="1.5">VULTR S3-COMPATIBLE</text>
+      </g>
+      <g>
+        <rect x="740" y="300" width="220" height="80" rx="6" fill="#1a1a1f" stroke="#d4a857"/>
+        <text x="850" y="325" text-anchor="middle" fill="#ededea" font-family="Fraunces" font-size="14" font-weight="500">Sentinel GPU</text>
+        <text x="850" y="343" text-anchor="middle" fill="#c7c5bd" font-family="Inter Tight" font-size="10">Llama 3.1 8B · vLLM serving</text>
+        <text x="850" y="365" text-anchor="middle" fill="#d4a857" font-family="JetBrains Mono" font-size="9" letter-spacing="1.5">VULTR INFERENCE GPU</text>
+      </g>
+
+      <!-- Lines from core to boxes -->
+      <line x1="450" y1="260" x2="180" y2="300" stroke="#8b8a84" stroke-width="1" stroke-opacity="0.5"/>
+      <line x1="490" y1="260" x2="400" y2="300" stroke="#8b8a84" stroke-width="1" stroke-opacity="0.5"/>
+      <line x1="590" y1="260" x2="620" y2="300" stroke="#8b8a84" stroke-width="1" stroke-opacity="0.5"/>
+      <line x1="630" y1="260" x2="850" y2="300" stroke="#d4a857" stroke-width="1" stroke-opacity="0.7"/>
+
+      <!-- Agent Cluster labels -->
+      <text x="540" y="420" text-anchor="middle" fill="#d4a857" font-family="JetBrains Mono" font-size="10" letter-spacing="2">SPECIALIST AGENTS · INVOKED ON DEMAND</text>
+
+      <!-- 5 small badges -->
+      <g>
+        <rect x="100" y="440" width="160" height="50" rx="4" fill="#24242b" stroke="#2a2a32"/>
+        <text x="180" y="460" text-anchor="middle" fill="#ededea" font-family="Fraunces" font-size="13" font-style="italic">Atlas</text>
+        <text x="180" y="478" text-anchor="middle" fill="#8b8a84" font-family="JetBrains Mono" font-size="9">Gemini · Coordinator</text>
+      </g>
+      <g>
+        <rect x="280" y="440" width="160" height="50" rx="4" fill="#24242b" stroke="#2a2a32"/>
+        <text x="360" y="460" text-anchor="middle" fill="#ededea" font-family="Fraunces" font-size="13" font-style="italic">Lex</text>
+        <text x="360" y="478" text-anchor="middle" fill="#8b8a84" font-family="JetBrains Mono" font-size="9">Gemini · Analyst</text>
+      </g>
+      <g>
+        <rect x="460" y="440" width="160" height="50" rx="4" fill="#24242b" stroke="#2a2a32"/>
+        <text x="540" y="460" text-anchor="middle" fill="#ededea" font-family="Fraunces" font-size="13" font-style="italic">Ada</text>
+        <text x="540" y="478" text-anchor="middle" fill="#8b8a84" font-family="JetBrains Mono" font-size="9">Featherless · Voice</text>
+      </g>
+      <g>
+        <rect x="640" y="440" width="160" height="50" rx="4" fill="#24242b" stroke="#2a2a32"/>
+        <text x="720" y="460" text-anchor="middle" fill="#ededea" font-family="Fraunces" font-size="13" font-style="italic">Argus</text>
+        <text x="720" y="478" text-anchor="middle" fill="#8b8a84" font-family="JetBrains Mono" font-size="9">Gemini · Investigator</text>
+      </g>
+      <g>
+        <rect x="820" y="440" width="160" height="50" rx="4" fill="#24242b" stroke="#d4a857"/>
+        <text x="900" y="460" text-anchor="middle" fill="#ededea" font-family="Fraunces" font-size="13" font-style="italic">Vigil</text>
+        <text x="900" y="478" text-anchor="middle" fill="#d4a857" font-family="JetBrains Mono" font-size="9">Llama · Sentinel</text>
+      </g>
+
+      <!-- Bottom: External tools -->
+      <text x="540" y="555" text-anchor="middle" fill="#8b8a84" font-family="JetBrains Mono" font-size="10" letter-spacing="2">EXTERNAL TOOL LAYER · MOCKED FOR DEMO</text>
+      <text x="540" y="580" text-anchor="middle" fill="#c7c5bd" font-family="JetBrains Mono" font-size="11" letter-spacing="1">stripe  ·  quickbooks  ·  hubspot  ·  slack  ·  gmail  ·  drive</text>
+
+      <!-- Decorative -->
+      <line x1="40" y1="525" x2="1040" y2="525" stroke="url(#goldFade)" stroke-width="1"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ================= VULTR DEEP DIVE ================= -->
+<section class="feature">
+  <div class="section-head">
+    <div class="section-num">§ 05</div>
+    <div class="section-title">Why <em>Vultr</em> is the spine</div>
+    <div class="section-meta">Eligible for the $5K Vultr Award<br/>System of Record · Verified</div>
+  </div>
+
+  <div class="vultr-wrap">
+    <div class="vultr-narrative">
+      <h3>Praxis is <strong>stateful and always-on.</strong> It can't run on stateless serverless.</h3>
+      <p>
+        Every plan Praxis makes, every memory it forms about Maya's business, every artifact it produces — has to live somewhere durable. Somewhere it can come back to tomorrow and remember what happened yesterday.
+      </p>
+      <p>
+        We chose Vultr's <strong>Milan region</strong> — launching this week — as Praxis's central system of record. Postgres, Redis, Object Storage, and the Sentinel's GPU inference all run here. The Next.js frontend is just a window. Vultr is the brain.
+      </p>
+      <p>
+        For European SMB customers, that's not architectural trivia — it's <strong>data sovereignty as a product feature</strong>. Their financial data never crosses the Atlantic. It never touches a third-party LLM API.
+      </p>
+      <div class="drop">
+        "We didn't deploy to Vultr because it was convenient. We deployed there because the product fundamentally requires durable state and sovereign inference. Vultr is the only sponsor whose product appears in our pitch deck twice — once as infrastructure, once as a customer-facing feature."
+      </div>
+    </div>
+
+    <div class="vultr-stack">
+      <div class="vultr-stack-head">
+        <h4>Live Vultr Footprint</h4>
+        <div class="region">Milan, IT · eu-mil-1</div>
+      </div>
+
+      <div class="vultr-row">
+        <div class="service">Cloud Compute · 4 vCPU
+          <span class="desc">Agent orchestration core (FastAPI)</span>
+        </div>
+        <div class="metric">23% load</div>
+        <div class="status">Online</div>
+      </div>
+      <div class="vultr-row">
+        <div class="service">Managed Postgres
+          <span class="desc">Plans, memory, tool logs, audit trail</span>
+        </div>
+        <div class="metric">847 MB</div>
+        <div class="status">Online</div>
+      </div>
+      <div class="vultr-row">
+        <div class="service">Managed Redis
+          <span class="desc">Job queue, agent pub/sub, SSE streams</span>
+        </div>
+        <div class="metric">12 channels</div>
+        <div class="status">Online</div>
+      </div>
+      <div class="vultr-row">
+        <div class="service">Object Storage
+          <span class="desc">Briefs, reports, generated artifacts</span>
+        </div>
+        <div class="metric">2.3 GB · 184 obj</div>
+        <div class="status">Online</div>
+      </div>
+      <div class="vultr-row">
+        <div class="service">Inference GPU
+          <span class="desc">Llama 3.1 8B for Sentinel watchdog</span>
+        </div>
+        <div class="metric">vLLM · 42 tps</div>
+        <div class="status">Online</div>
+      </div>
+      <div class="vultr-row">
+        <div class="service">Load Balancer
+          <span class="desc">2-node prod-grade routing</span>
+        </div>
+        <div class="metric">99.98% mo</div>
+        <div class="status">Online</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MARKET ================= -->
+<section class="feature">
+  <div class="section-head">
+    <div class="section-num">§ 06</div>
+    <div class="section-title">The <em>$200B</em> question</div>
+    <div class="section-meta">Why this market<br/>Why now</div>
+  </div>
+
+  <div class="market-wrap">
+    <div class="market-card">
+      <div class="qmark">?</div>
+      <h4>How big is the underserved market?</h4>
+      <div class="big">5.4<span class="unit">M</span></div>
+      <div class="note">US small &amp; mid-market businesses with $5M–$50M in revenue. Each one needs the operating cadence of a real company. None can afford a $200K chief of staff.</div>
+    </div>
+
+    <div class="market-card">
+      <div class="qmark">?</div>
+      <h4>What does Praxis replace?</h4>
+      <div class="big">$<span>450</span><span class="unit">K</span></div>
+      <div class="note">Chief of Staff ($220K) + BizOps Analyst ($140K) + Executive Assistant ($90K) — the three roles whose function Praxis performs autonomously, billed at $499/month.</div>
+    </div>
+
+    <div class="market-card">
+      <div class="qmark">?</div>
+      <h4>Why now? Why not 2 years ago?</h4>
+      <div class="big">2026</div>
+      <div class="note">2026 is the first year reasoning models, long context, and reliable tool use compose into agents trustworthy enough to run unattended on production data. The window opens this year.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TIMELINE ================= -->
+<section class="feature">
+  <div class="section-head">
+    <div class="section-num">§ 07</div>
+    <div class="section-title">Seven days <em>to Milan</em></div>
+    <div class="section-meta">Build plan<br/>May 13 – May 20</div>
+  </div>
+
+  <div class="timeline">
+    <div class="day done">
+      <div class="day-num">1</div>
+      <div class="day-label">Tue · May 13</div>
+      <div class="day-title">Scaffold &amp; Golden Path</div>
+      <div class="day-desc">Vultr deployed, FastAPI core, hardcoded happy-path demo end-to-end.</div>
+    </div>
+    <div class="day done">
+      <div class="day-num">2</div>
+      <div class="day-label">Wed · May 14</div>
+      <div class="day-title">Inbox &amp; Calendar</div>
+      <div class="day-desc">Praxis "shell" — the cron daemon, the morning brief generator, trace UI.</div>
+    </div>
+    <div class="day done">
+      <div class="day-num">3</div>
+      <div class="day-label">Thu · May 15</div>
+      <div class="day-title">Multi-Agent Wiring</div>
+      <div class="day-desc">Four models wired up. Real planner loop. Investigation fan-out working.</div>
+    </div>
+    <div class="day active">
+      <div class="day-num">4</div>
+      <div class="day-label">Fri · May 16</div>
+      <div class="day-title">The Sentinel</div>
+      <div class="day-desc">Vultr GPU + vLLM. Streaming anomaly detection. The "agent initiates" feature.</div>
+    </div>
+    <div class="day">
+      <div class="day-num">5</div>
+      <div class="day-label">Sat · May 17</div>
+      <div class="day-title">Polish the Demo</div>
+      <div class="day-desc">Obsessive rehearsal. Cut anything that doesn't earn its second on screen.</div>
+    </div>
+    <div class="day">
+      <div class="day-num">6</div>
+      <div class="day-label">Sun · May 18</div>
+      <div class="day-title">Deck &amp; Demo Video</div>
+      <div class="day-desc">8 slides. 3-minute screen recording. Sponsor tracks submitted.</div>
+    </div>
+    <div class="day">
+      <div class="day-num">7</div>
+      <div class="day-label">Mon · May 19</div>
+      <div class="day-title">Fiera Milano</div>
+      <div class="day-desc">Onsite build day. Final polish. Demo on stage May 20. Mic drop.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="colophon">
+    Praxis is built for the founder who's tired of being the bottleneck.<br/>
+    Not a copilot. Not a chatbot. <span class="accent">A staff member with an inbox, a calendar, and a job.</span>
+  </div>
+  <div class="footer-meta">
+    <span class="gold">© Praxis · 2026</span>
+    <span>Submitted to AI Agent Olympics</span>
+    <span>Milan AI Week · Fiera Milano</span>
+    <span class="gold">runpraxis.com</span>
+  </div>
+</footer>
+
+</main>
+
+</body>
+</html>
